@@ -1,0 +1,206 @@
+/* Devansh & Mrinalini: shared design system.
+   Palette: Midnight indigo, marigold, rani pink, electric teal, temple gold.
+   Type (from the invitation inspiration): Great Vibes (script), Playfair Display (serif), Montserrat (sans). */
+
+:root {
+  --ink: #0b0614;          /* midnight indigo, the night sky every page starts from */
+  --ink-2: #160b26;
+  --ink-3: #24123b;
+  --paper: #fff7ea;        /* warm ivory text */
+  --muted: rgba(255, 247, 234, .68);
+  --faint: rgba(255, 247, 234, .14);
+  --marigold: #ffb400;
+  --saffron: #ff7a1a;
+  --rani: #ff2e88;         /* rani pink */
+  --teal: #00e5d4;
+  --gold: #e9c46a;
+  --gold-deep: #b8892b;
+
+  /* themeable: event worlds override these on body[data-theme] */
+  --accent: var(--marigold);
+  --accent-2: var(--rani);
+  --nav-bg: rgba(11, 6, 20, .55);
+  --nav-ink: var(--paper);
+
+  --f-script: "Great Vibes", "Snell Roundhand", cursive;
+  --f-serif: "Playfair Display", "Didot", Georgia, serif;
+  --f-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --nav-h: 68px;
+  --tabbar-h: 0px;
+  --radius: 22px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out-back: cubic-bezier(.34, 1.56, .64, 1);
+  --maxw: 1180px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .8s var(--ease);
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3 { line-height: 1.1; margin: 0; font-weight: 600; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 1000;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* faint film grain over everything: gives flat gradients a printed, tactile feel */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 900;
+  opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- shared type ---------- */
+.eyebrow {
+  font-family: var(--f-sans); font-weight: 600; font-size: 12px;
+  letter-spacing: .32em; text-transform: uppercase; color: var(--accent);
+}
+.script { font-family: var(--f-script); font-weight: 400; }
+.serif { font-family: var(--f-serif); }
+
+/* ---------- nav ---------- */
+.site-nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
+  color: var(--nav-ink);
+  transition: background-color .6s var(--ease), color .6s var(--ease), box-shadow .6s var(--ease), transform .6s var(--ease);
+}
+/* The frosted bar is painted on a ::before layer, not on .site-nav itself: a backdrop-filter on the
+   nav would become the containing block for the fixed bottom tab bar on phones and pin it to the top. */
+.site-nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity .6s var(--ease), background-color .6s var(--ease);
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 1px 0 var(--faint);
+}
+.site-nav.is-scrolled::before, body:not([data-page="home"]) .site-nav::before { opacity: 1; }
+body.intro-playing .site-nav { transform: translateY(-110%); }
+
+.brand { text-decoration: none; display: inline-flex; align-items: center; }
+.brand-mark {
+  font-family: var(--f-serif); font-weight: 600; font-size: 22px; letter-spacing: .06em;
+  display: inline-flex; align-items: baseline; gap: 2px;
+}
+.brand-amp { font-family: var(--f-script); font-size: 1.35em; color: var(--accent); margin: 0 2px; line-height: 0; transition: color .6s var(--ease); }
+
+.tabs { display: flex; gap: 4px; }
+.tab {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  text-decoration: none; color: inherit; opacity: .78;
+  transition: opacity .25s, background-color .25s, color .25s;
+}
+.tab:hover { opacity: 1; background: rgba(255, 255, 255, .06); }
+.tab[aria-current="page"] { opacity: 1; }
+.tab[aria-current="page"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 3px; width: 18px; height: 2px; border-radius: 2px;
+  transform: translateX(-50%); background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  transition: background-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+.tab-ico { display: none; }
+
+/* phones: brand on top, tabs become a bottom tab bar (easy thumb reach) */
+@media (max-width: 860px) {
+  :root { --nav-h: 56px; --tabbar-h: calc(64px + env(safe-area-inset-bottom)); }
+  .site-nav { justify-content: center; }
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+    height: var(--tabbar-h); padding: 6px 6px env(safe-area-inset-bottom);
+    justify-content: space-around; gap: 0;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 -1px 0 var(--faint);
+    transition: background-color .6s var(--ease), transform .6s var(--ease);
+  }
+  body.intro-playing .tabs { transform: translateY(110%); }
+  .tab { flex: 1; min-width: 0; flex-direction: column; gap: 2px; padding: 6px 2px; border-radius: 14px; font-size: 9px; letter-spacing: .05em; }
+  .tab-label { white-space: nowrap; }
+  .tab-ico { display: block; font-size: 18px; line-height: 1.2; }
+  .tab[aria-current="page"] { color: var(--accent); }
+  .tab[aria-current="page"]::after { bottom: auto; top: 0; }
+  body { padding-bottom: var(--tabbar-h); }
+}
+
+/* ---------- pages ---------- */
+main { outline: none; }
+.page { min-height: 100vh; animation: page-in .7s var(--ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+body.intro-playing main, body.intro-playing .site-foot { visibility: hidden; }
+
+.wrap { width: min(100% - 40px, var(--maxw)); margin-inline: auto; }
+
+/* scroll reveal: add data-reveal to anything; optional style="--d: 120ms" to stagger */
+[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms); }
+[data-reveal="fade"] { transform: none; }
+[data-reveal="zoom"] { transform: scale(.94); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 12px 26px; border-radius: 999px; border: 1px solid transparent;
+  font-family: var(--f-sans); font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: #1a0d10;
+  box-shadow: 0 10px 30px -10px var(--accent-2);
+  transition: transform .3s var(--ease-out-back), box-shadow .3s var(--ease), filter .3s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px var(--accent-2); filter: saturate(1.15); }
+.btn-ghost { background: transparent; color: var(--paper); border-color: rgba(255, 247, 234, .35); box-shadow: none; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); box-shadow: none; }
+
+/* ---------- placeholder chip, for content the couple still has to send ---------- */
+.tba {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 12px; border-radius: 999px;
+  border: 1px dashed currentColor; opacity: .8;
+  font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* ---------- footer ---------- */
+.site-foot { padding: 80px 20px 60px; text-align: center; border-top: 1px solid var(--faint); background: var(--ink); position: relative; z-index: 1; }
+.foot-names { font-family: var(--f-script); font-size: 44px; line-height: 1.1; }
+.foot-names span { color: var(--accent); }
+.foot-meta { margin-top: 10px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- intro container (contents by js/home.js + css/home.css) ---------- */
+.intro { position: fixed; inset: 0; z-index: 500; display: none; }
+body.intro-playing .intro { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* screenshot mode (?shot): freeze motion so headless captures show final states */
+.shot *, .shot *::before, .shot *::after { animation: none !important; transition: none !important; }
+.shot [data-reveal] { opacity: 1 !important; transform: none !important; }
+.foot-credit { margin-top: 8px; font-family: var(--f-serif); font-style: italic; font-size: 13px; color: var(--muted); opacity: .8; }

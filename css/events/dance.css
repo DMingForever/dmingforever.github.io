@@ -1,0 +1,334 @@
+/* D&M: Sip, Dine & Dance: "electric forest". Owned by the dance designer.
+   All rules scoped to #event-dance / .df-*, except the body theme hook. */
+
+body[data-theme="dance"] {
+  background-color: #07030f;
+  --accent: #b4ff4d;           /* UV lime */
+  --accent-2: #a35bff;         /* ultraviolet */
+  --nav-bg: rgba(9, 4, 24, .66);
+  --nav-ink: #f1ecff;
+  --switch-ink: #0a0518;
+}
+
+#event-dance {
+  --df-lime: #b4ff4d;
+  --df-mint: #4dffb8;
+  --df-cyan: #3df2ff;
+  --df-violet: #a35bff;
+  --df-pink: #ff4fd8;
+  --df-gold: #ffe27a;
+  --df-night: #07030f;
+  background: transparent;   /* let the world above show through the overlapping top edge */
+  color: #f4f0ff;
+}
+
+/* ================= hero ================= */
+.df-hero {
+  position: relative;
+  min-height: max(660px, 100vh);
+  min-height: max(660px, 100svh);
+  display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden;
+}
+
+/* dusk into night: transparent over the 64px overlap, then picks up exactly where the Social
+   sunset's ground band ends (#2e1150), so the seam is one continuous gradient */
+.df-sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 20% at 30% 22%, rgba(255, 79, 216, .14), transparent 70%),
+    radial-gradient(80% 30% at 50% 26%, rgba(163, 91, 255, .35), transparent 72%),
+    linear-gradient(180deg,
+      rgba(46, 17, 80, 0) 0,
+      #2e1150 64px,
+      #3a1460 max(18%, 160px),
+      #4a1a7a 26%,
+      #2c1366 38%,
+      #170a40 56%,
+      #0c0526 74%,
+      #07030f 100%);
+}
+
+.df-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.df-far, .df-mid, .df-moon-wrap, .df-lasers { will-change: transform; }
+
+/* the disco-ball moon */
+.df-moon-wrap {
+  position: absolute; top: 15%; right: 13%;
+  width: clamp(150px, 17vw, 250px); aspect-ratio: 1;
+  pointer-events: none;
+}
+.df-moon { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 30px rgba(163, 91, 255, .45)); }
+.df-glint { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 4px #fff); opacity: .9; }
+
+/* lasers and spot beams, fanning up from the stage through the fog */
+.df-lasers {
+  position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 220px);
+  mask-image: linear-gradient(to bottom, transparent 40px, #000 220px);
+}
+.df-laser {
+  position: absolute; bottom: 17%; left: 40%;
+  width: 2px; height: 120%; margin-left: -1px;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--r));
+  background: linear-gradient(to top, var(--c), color-mix(in srgb, var(--c) 45%, transparent) 38%, transparent 88%);
+  opacity: .62;
+  border-radius: 2px;
+}
+.df-laser::after {
+  content: ""; position: absolute; inset: 0 -5px;
+  background: inherit; filter: blur(5px); opacity: .8;
+}
+.df-laser-r { left: 60%; }
+.df-beam {
+  position: absolute; bottom: 17%; left: 40%;
+  width: 52vw; height: 115%;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+  clip-path: polygon(49% 100%, 51% 100%, 100% 0, 0 0);
+  background: linear-gradient(to top, rgba(163, 91, 255, .5), rgba(61, 242, 255, .14) 45%, transparent 80%);
+  opacity: .42;
+}
+.df-beam-l { rotate: -22deg; }
+.df-beam-r { left: 60%; rotate: 22deg; background: linear-gradient(to top, rgba(255, 79, 216, .45), rgba(180, 255, 77, .1) 45%, transparent 80%); }
+
+/* fog drifting between the tree layers */
+.df-fog { position: absolute; inset: 0; pointer-events: none; }
+.df-fog i {
+  position: absolute; left: -25%; width: 150%; height: 26%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(140, 96, 235, .34), transparent 70%);
+}
+.df-fog i:nth-child(1) { bottom: 16%; }
+.df-fog i:nth-child(2) { bottom: 24%; height: 20%; left: -40%; background: radial-gradient(50% 50% at 50% 50%, rgba(61, 242, 255, .14), transparent 70%); }
+.df-fog i:nth-child(3) { bottom: 8%; height: 22%; left: -5%; background: radial-gradient(50% 50% at 50% 50%, rgba(255, 79, 216, .16), transparent 70%); }
+
+/* stage glow at the heart of the clearing */
+.df-stage {
+  position: absolute; left: 50%; bottom: 6%;
+  width: min(96vw, 1000px); height: 36%;
+  translate: -50% 0;
+  background:
+    radial-gradient(40% 46% at 50% 100%, rgba(77, 255, 184, .4), transparent 70%),
+    radial-gradient(60% 70% at 50% 100%, rgba(163, 91, 255, .4), transparent 72%);
+  mix-blend-mode: screen; pointer-events: none;
+}
+
+/* forest floor: neon edges glow */
+.df-hero::after { /* melt the forest floor into the details block */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14%;
+  background: linear-gradient(to bottom, rgba(6, 2, 13, 0), #06020d 92%);
+  pointer-events: none;
+}
+.df-rim { filter: drop-shadow(0 0 6px var(--df-mint)); }
+.df-ferns { filter: drop-shadow(0 0 3px var(--df-lime)); }
+.df-leaf-edge { filter: drop-shadow(0 0 5px var(--c)); }
+.df-spores, .df-wraps { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .55)); }
+
+.df-flies { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- hero copy ---------- */
+.df-copy {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: calc(var(--nav-h) + 92px) 20px clamp(150px, 24vh, 240px);
+}
+.df-copy::before { /* soft dark pool so the type always reads over the scene */
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 52%;
+  width: min(1100px, 130%); height: 78%;
+  translate: -50% -50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(7, 3, 18, .62), rgba(7, 3, 18, .3) 55%, transparent 75%);
+  pointer-events: none;
+}
+.df-eyebrow {
+  font-family: var(--f-sans); font-weight: 600; font-size: 12px;
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--df-mint);
+  text-shadow: 0 0 12px rgba(77, 255, 184, .6);
+}
+.df-title { display: flex; flex-direction: column; align-items: center; margin-top: 18px; font-family: var(--f-serif); font-weight: 400; }
+.df-dm {
+  font-size: clamp(30px, 4vw, 52px); font-weight: 600; letter-spacing: .16em; line-height: 1;
+  color: #fbf8ff;
+  text-shadow: 0 0 22px rgba(163, 91, 255, .7);
+  padding-left: .16em;
+}
+.df-dm-amp { font-family: var(--f-script); font-weight: 400; letter-spacing: 0; font-size: 1.32em; color: var(--df-lime); text-shadow: 0 0 14px var(--df-lime); margin: 0 .04em; line-height: 0; }
+.df-colon { color: var(--df-lime); margin-left: -.1em; }
+.df-beats {
+  display: flex; align-items: baseline; justify-content: center; gap: .3em;
+  margin-top: .14em;
+  font-style: italic; font-weight: 600;
+  font-size: clamp(60px, 9.4vw, 146px); line-height: 1.02; letter-spacing: -.01em;
+}
+.df-beat {
+  --g: var(--df-cyan);
+  display: inline-block;
+  color: color-mix(in srgb, var(--g) 24%, #ffffff);
+  text-shadow: 0 0 .03em #fff, 0 0 .1em var(--g), 0 0 .32em var(--g), 0 0 .8em color-mix(in srgb, var(--g) 45%, transparent);
+}
+.df-b2 { --g: var(--df-pink); }
+.df-b3 { --g: var(--df-lime); }
+.df-amp { font-family: var(--f-script); font-style: normal; font-weight: 400; font-size: .82em; margin-right: .14em; color: #fff; }
+
+.df-when { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.df-when span {
+  padding: 10px 20px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3;
+  background: rgba(10, 4, 26, .62);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(163, 91, 255, .5);
+  box-shadow: 0 0 22px -8px rgba(163, 91, 255, .8), inset 0 0 12px -6px rgba(163, 91, 255, .9);
+}
+.df-when .df-when-time { color: var(--df-lime); border-color: rgba(180, 255, 77, .55); box-shadow: 0 0 22px -8px rgba(180, 255, 77, .8), inset 0 0 12px -6px rgba(180, 255, 77, .9); }
+.df-mood { margin-top: 22px; max-width: 34ch; font-family: var(--f-serif); font-style: italic; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: rgba(241, 236, 255, .86); }
+.df-ctas { margin-top: 28px; }
+.df-btn {
+  background: linear-gradient(120deg, var(--df-lime), var(--df-mint) 55%, var(--df-cyan));
+  color: #07030f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2) inset, 0 10px 34px -10px var(--df-lime);
+}
+.df-btn:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3) inset, 0 16px 44px -10px var(--df-lime); }
+
+/* ================= details ================= */
+.df-details {
+  position: relative;
+  padding: 72px 20px 0;
+  background:
+    radial-gradient(60% 40% at 50% 100%, rgba(163, 91, 255, .2), transparent 70%),
+    linear-gradient(180deg, #06020d 0, #0a0518 50%, #0b0614 100%);
+}
+.df-details-in { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; }
+.df-dh { text-align: center; }
+.df-dh-title {
+  margin: 14px auto 0; max-width: 23ch;
+  font-family: var(--f-serif); font-weight: 400; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.18;
+  color: #fbf8ff;
+}
+.df-dh-title em { font-style: italic; color: var(--df-lime); text-shadow: 0 0 18px rgba(180, 255, 77, .55); }
+
+.df-facts {
+  margin: 44px 0 0; display: grid; grid-template-columns: 1.15fr 1.15fr 1.2fr 1fr 1fr;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(40, 18, 86, .55), rgba(12, 6, 30, .75));
+  border: 1px solid rgba(163, 91, 255, .38);
+  box-shadow: 0 0 60px -24px rgba(163, 91, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .06);
+  overflow: hidden;
+}
+.df-fact { padding: 26px 24px 28px; }
+.df-fact + .df-fact { border-left: 1px solid rgba(241, 236, 255, .09); }
+.df-fact dt { font-size: 11px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--df-mint); }
+.df-fact dd { margin: 10px 0 0; font-family: var(--f-serif); font-size: 21px; line-height: 1.3; color: #fbf8ff; }
+.df-dash { white-space: nowrap; }
+.df-tba { font-family: var(--f-sans); font-size: 11px; color: var(--df-lime); opacity: .9; white-space: nowrap; }
+.df-extra { margin-top: 24px; text-align: center; color: rgba(241, 236, 255, .8); }
+
+.df-trio { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.df-card {
+  position: relative; padding: 28px 28px 30px; border-radius: 22px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 14%, transparent), rgba(10, 5, 24, .7) 60%);
+  border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
+  box-shadow: 0 0 46px -20px var(--c);
+}
+.df-card-num { position: absolute; top: 24px; right: 26px; font-size: 12px; font-weight: 700; letter-spacing: .3em; color: var(--c); opacity: .8; }
+.df-card-ico svg { width: 46px; height: 46px; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px var(--c)); }
+.df-card-ico .df-ico-fill { fill: var(--c); stroke: none; }
+.df-card-title {
+  margin: 16px 0 0; font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: 42px; line-height: 1;
+  color: color-mix(in srgb, var(--c) 28%, #fff);
+  text-shadow: 0 0 .1em var(--c), 0 0 .4em color-mix(in srgb, var(--c) 60%, transparent);
+}
+.df-card-line { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(241, 236, 255, .8); }
+
+.df-sign {
+  margin-top: 64px; text-align: center;
+  font-family: var(--f-script); font-size: clamp(44px, 5vw, 64px); line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 79, 216, .9), 0 0 34px rgba(255, 79, 216, .55), 0 0 60px rgba(163, 91, 255, .5);
+}
+
+/* the light-up dance floor, fading into the footer */
+.df-floor {
+  position: relative; height: clamp(200px, 26vw, 340px); margin: 6px -20px 0;
+  perspective: 620px; perspective-origin: 50% 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 48%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 48%, transparent 100%);
+}
+.df-floor-grid {
+  position: absolute; left: 50%; top: 8%;
+  width: min(1500px, 170%); aspect-ratio: 2 / 1;
+  translate: -50% 0;
+  display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(8, 1fr); gap: 5px;
+  transform: rotateX(64deg); transform-origin: 50% 0;
+}
+.df-floor-grid i { border-radius: 3px; background: rgba(163, 91, 255, .06); border: 1px solid rgba(163, 91, 255, .16); }
+.df-floor-grid .df-lit {
+  background: var(--c); border-color: transparent;
+  opacity: var(--o);
+  box-shadow: 0 0 22px 2px var(--c);
+}
+
+/* ================= motion (only while in view; never in reduced-motion / ?shot) ================= */
+@media (prefers-reduced-motion: no-preference) {
+  #event-dance .df-laser { animation: df-sway var(--dur) ease-in-out var(--del) infinite alternate; animation-play-state: paused; }
+  #event-dance .df-beam-l { animation: df-beam-l 14s ease-in-out infinite alternate; animation-play-state: paused; }
+  #event-dance .df-beam-r { animation: df-beam-r 16s ease-in-out infinite alternate; animation-play-state: paused; }
+  #event-dance .df-fog i { animation: df-drift 26s ease-in-out infinite alternate; animation-play-state: paused; }
+  #event-dance .df-fog i:nth-child(2) { animation-duration: 34s; animation-direction: alternate-reverse; }
+  #event-dance .df-fog i:nth-child(3) { animation-duration: 40s; }
+  #event-dance .df-stage { animation: df-breathe 7s ease-in-out infinite alternate; animation-play-state: paused; }
+  #event-dance .df-glint { animation: df-twinkle 4.6s ease-in-out var(--gd) infinite; animation-play-state: paused; }
+  #event-dance .df-moon { animation: df-moon 12s ease-in-out infinite alternate; animation-play-state: paused; }
+  #event-dance .df-beat { animation: df-beat 6s ease-in-out infinite; animation-play-state: paused; }
+  #event-dance .df-b2 { animation-delay: 2s; }
+  #event-dance .df-b3 { animation-delay: 4s; }
+  #event-dance .df-floor-grid .df-lit { animation: df-tile 5s ease-in-out var(--dl) infinite alternate; animation-play-state: paused; }
+  #event-dance.df-on .df-laser, #event-dance.df-on .df-beam, #event-dance.df-on .df-fog i, #event-dance.df-on .df-stage,
+  #event-dance.df-on .df-glint, #event-dance.df-on .df-moon, #event-dance.df-on .df-beat, #event-dance.df-on .df-lit { animation-play-state: running; }
+}
+@keyframes df-sway { from { transform: rotate(calc(var(--r) - 7deg)); } to { transform: rotate(calc(var(--r) + 7deg)); } }
+@keyframes df-beam-l { from { rotate: -30deg; } to { rotate: -12deg; } }
+@keyframes df-beam-r { from { rotate: 30deg; } to { rotate: 12deg; } }
+@keyframes df-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+@keyframes df-breathe { from { opacity: .75; } to { opacity: 1; } }
+@keyframes df-twinkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes df-moon { from { filter: drop-shadow(0 0 22px rgba(163, 91, 255, .35)); } to { filter: drop-shadow(0 0 40px rgba(61, 242, 255, .5)); } }
+@keyframes df-beat {
+  0%, 30%, 100% { text-shadow: 0 0 .03em #fff, 0 0 .1em var(--g), 0 0 .32em var(--g), 0 0 .8em color-mix(in srgb, var(--g) 45%, transparent); }
+  12% { text-shadow: 0 0 .05em #fff, 0 0 .14em var(--g), 0 0 .5em var(--g), 0 0 1.2em var(--g); }
+}
+@keyframes df-tile { from { opacity: var(--o); } to { opacity: .12; } }
+
+/* ================= phones ================= */
+@media (max-width: 700px) {
+  .df-hero { min-height: max(700px, 100svh); }
+  .df-copy { padding: calc(var(--nav-h) + 96px) 18px clamp(150px, 22svh, 210px); }
+  .df-moon-wrap { top: 15%; right: -14%; width: 168px; }
+  .df-eyebrow { font-size: 10.5px; letter-spacing: .26em; }
+  .df-beats { flex-direction: column; align-items: center; gap: 0; font-size: clamp(62px, 19vw, 86px); line-height: 1; }
+  .df-b1 { translate: -.55em 0; }
+  .df-b3 { translate: .35em 0; }
+  .df-when { flex-direction: column; align-items: center; gap: 8px; margin-top: 26px; }
+  .df-when span { font-size: 12.5px; padding: 9px 18px; letter-spacing: .12em; }
+  .df-laser { left: 30%; }
+  .df-laser-r { left: 70%; }
+  .df-beam { width: 90vw; left: 30%; }
+  .df-beam-r { left: 70%; }
+
+  .df-details { padding-top: 56px; }
+  .df-facts { grid-template-columns: 1fr; margin-top: 32px; }
+  .df-fact { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
+  .df-fact + .df-fact { border-left: 0; border-top: 1px solid rgba(241, 236, 255, .09); }
+  .df-fact dd { margin: 0; text-align: right; font-size: 18px; }
+  .df-trio { grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+  .df-card { padding: 22px 22px 24px; display: grid; grid-template-columns: 46px 1fr; column-gap: 16px; align-items: center; }
+  .df-card-ico { grid-row: 1; align-self: center; }
+  .df-card-line { grid-column: 2; }
+  .df-card-title { margin-top: 0; font-size: 34px; }
+  .df-card-line { margin-top: 6px; font-size: 15px; }
+  .df-card-num { top: 18px; right: 20px; }
+  .df-sign { margin-top: 48px; }
+  .df-floor { height: 190px; }
+  .df-floor-grid { width: 260%; }
+}
