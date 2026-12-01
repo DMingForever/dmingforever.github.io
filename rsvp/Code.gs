@@ -1,4 +1,9 @@
 /**
+ * @OnlyCurrentDoc
+ * (Limits this script to the one spreadsheet it is attached to: it cannot see, edit or delete any other sheet.)
+ */
+
+/**
  * Devansh & Mrinalini: RSVP receiver (Google Apps Script, bound to a Google Sheet).
  *
  * The website posts each RSVP here and it lands as a row in the "RSVPs" tab.
