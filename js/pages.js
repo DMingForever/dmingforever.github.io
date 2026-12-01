@@ -110,7 +110,7 @@
     rsvp: {
       // Paste your Google Apps Script web app URL here (ends in /exec). See rsvp/SETUP.md.
       // While this is null the form is a preview and nothing is sent.
-      endpoint: null,
+      endpoint: "https://script.google.com/macros/s/AKfycbwwK3LL5r_ed4H8VNpTiN5Gc34pz_jX5WNpNBb47QXtbTbaIioBatcfV8RxUxOBYUun/exec",
       opensOn: null,          // e.g. "1 October 2026"; shown in the banner when set
       respondBy: null,        // RSVP deadline
       contact: null,          // who to message with questions
