@@ -114,13 +114,7 @@
       opensOn: null,          // e.g. "1 October 2026"; shown in the banner when set
       respondBy: null,        // RSVP deadline
       contact: null,          // who to message with questions
-      faq: [
-        { q: "What should I wear?",            a: "Mehfil Night has no dress code: your usual ethnic wear is perfect. For D&M Social, think warm, vibrant tones. For Sip, Dine & Dance, soft jewel tones." },
-        { q: "Can I bring a plus-one?",        a: null },
-        { q: "Are children welcome?",          a: null },
-        { q: "Will there be parking?",         a: null },
-        { q: "When should I arrive and leave?", a: null }
-      ]
+      faq: []          // questions & answers: { q: "...", a: "..." } (section hidden while empty)
     }
   };
   /* ===================================================================================== */
@@ -392,6 +386,7 @@
                     <input id="pg-guests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="1" aria-describedby="pg-guests-err">
                     <button type="button" class="pg-step" data-step="1" aria-label="One more guest">+</button>
                   </div>
+                  <p class="pg-field-hint">Bringing a plus-one? Absolutely. Just count them here.</p>
                   <p class="pg-err" id="pg-guests-err"></p>
                 </div>
                 <div class="pg-field">
@@ -419,11 +414,12 @@
             <div class="pg-status" role="status" aria-live="polite"></div>
           </form>
 
+${C.faq.length ? `
           <section class="pg-faq" aria-labelledby="pg-faq-title">
             <h2 id="pg-faq-title" class="pg-section-title" data-reveal><span class="eyebrow">Questions</span>Good to know</h2>
             <div class="pg-faq-list">${faq}</div>
             <p class="pg-note" data-reveal>Something else? ${C.contact ? esc(C.contact) : `Contact details ${tba("Coming soon")}`}</p>
-          </section>
+          </section>` : ""}
         </div>`;
 
       wireForm(el.querySelector(".pg-form"), C.endpoint, d);
