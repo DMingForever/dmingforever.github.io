@@ -74,6 +74,106 @@
     <g fill="currentColor"><circle cx="30" cy="30" r="3.2"/><circle cx="76" cy="14" r="2"/><circle cx="14" cy="94" r="2"/><circle cx="88" cy="14" r="1.4"/><circle cx="14" cy="106" r="1.4"/></g>
   </svg>`;
 
+  // Festive frame (original drawings): fabric canopy, marigold toran with bells,
+  // marigold strings down the sides, paper fans and a bed of marigolds
+  const fest = (() => {
+    const uri = svg => `url('data:image/svg+xml,${encodeURIComponent(svg)}')`;
+    const mg = (x, y, r, a, b) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${a}"/><circle r="${(r * .72).toFixed(2)}" fill="${b}" stroke="${a}" stroke-width="${(r * .28).toFixed(2)}" stroke-dasharray="1.1 .8"/><circle r="${(r * .34).toFixed(2)}" fill="${a}"/></g>`;
+    const OR = "#ee7f1b", YE = "#ffc22e", DO = "#d9561a", LY = "#ffd970";
+    const bell = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 0 V6" stroke="#b8892b" stroke-width="1"/><path d="M-5 16 C-5 9 -3.5 6 0 6 C3.5 6 5 9 5 16 Z" fill="#d9a63a" stroke="#9c7022" stroke-width=".8"/><circle cy="17.5" r="1.8" fill="#9c7022"/></g>`;
+
+    // bed of marigolds: layered ruffled petals, feathery leaves
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const PAL = {
+      // [crevice, deep, mid, petal, light, tip]
+      orange: ["#7a1e00", "#b83c02", "#e05a08", "#f47412", "#fd9228", "#ffb24e"],
+      yellow: ["#6e4402", "#b87806", "#dc9a0c", "#f2b51a", "#fbcc3c", "#ffe68a"]
+    };
+    // ruffled petal: fan shape whose outer edge is a row of small uneven scallops
+    const petal = (L, W, n) => {
+      let d = `M0 0 C${(-W * .2).toFixed(2)} ${(-L * .2).toFixed(2)} ${(-W * .55).toFixed(2)} ${(-L * .55).toFixed(2)} ${(-W * .5).toFixed(2)} ${(-L * .82).toFixed(2)}`;
+      for (let i = 0; i < n; i++) {
+        const x0 = -W * .5 + W * i / n, x1 = -W * .5 + W * (i + 1) / n, t = (i + .5) / n;
+        const arch = Math.sin(t * Math.PI) * L * .18, yb = -L * .82 - arch;
+        const bump = L * (.07 + rnd() * .09);
+        d += ` Q${((x0 + x1) / 2).toFixed(2)} ${(yb - bump * 2).toFixed(2)} ${x1.toFixed(2)} ${(-L * .82 - Math.sin(((i + 1) / n) * Math.PI) * L * .18 + (rnd() - .5) * L * .06).toFixed(2)}`;
+      }
+      return d + ` C${(W * .55).toFixed(2)} ${(-L * .55).toFixed(2)} ${(W * .2).toFixed(2)} ${(-L * .2).toFixed(2)} 0 0Z`;
+    };
+    const defs = pal => {
+      const c = PAL[pal];
+      const g = (k, a, b, d, e) => `<linearGradient id="pg-${pal}-${k}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[a]}"/><stop offset=".5" stop-color="${c[b]}"/><stop offset=".86" stop-color="${c[d]}"/><stop offset="1" stop-color="${c[e]}"/></linearGradient>`;
+      return g(0, 1, 3, 4, 5) + g(1, 1, 2, 3, 4) + g(2, 0, 1, 2, 3) +
+        `<radialGradient id="sh-${pal}"><stop offset="0" stop-color="${c[0]}" stop-opacity=".45"/><stop offset=".5" stop-color="${c[0]}" stop-opacity=".12"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></radialGradient>`;
+    };
+    const D = (f, s) => `<defs>${defs("orange")}${defs("yellow")}${filt(f, s)}</defs>`;
+    // crinkle filter, shared by all blooms in one SVG document
+    const filt = (f, s) => `<filter id="crk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="${s}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+    // petals scattered over the head from the rim inwards; later (inner) ones overlap earlier ones
+    const bloom = (x, y, R, pal, sd, n) => {
+      if (sd) seed = sd;
+      const c = PAL[pal], N = n || Math.round(Math.min(240, Math.max(110, R * 2.6)));
+      let out = `<g transform="translate(${x} ${y})"><g filter="url(#crk)"><circle r="${(R * .86).toFixed(2)}" fill="${c[2]}"/>`;
+      for (let k = 0; k < N; k++) {
+        const t = k / N, r = R * (.74 * Math.pow(1 - t, .8) + .02) * (.9 + rnd() * .2);
+        const a = rnd() * 360, ang = a + (rnd() - .5) * 70 * (1 - t * .3);
+        const s = R * (R < 40 ? .36 - .12 * t : .3 - .1 * t) * (.8 + rnd() * .45), L = s, W = s * (1 + rnd() * .5);
+        const p = petal(L, W, 3 + Math.floor(rnd() * 3));
+        const tr = `translate(${(r * Math.sin(a * Math.PI / 180)).toFixed(2)} ${(-r * Math.cos(a * Math.PI / 180)).toFixed(2)}) rotate(${ang.toFixed(1)})`;
+        // light from the top-left: petals facing it are lit, the far side falls into shade
+        const face = Math.cos((a + 45) * Math.PI / 180) * (r / R) * 1.6 + (rnd() - .5) * .6, lv = face > .3 ? 0 : face > -.4 ? 1 : 2;
+        if (k > N * .12) out += `<path d="${p}" transform="${tr} translate(0 ${(s * .08).toFixed(2)}) scale(1.08)" fill="${c[0]}" opacity=".55"/>`;
+        out += `<path d="${p}" transform="${tr}" fill="url(#pg-${pal}-${lv})"/>`;
+      }
+      return out + `<circle r="${(R * .22).toFixed(2)}" fill="url(#sh-${pal})"/></g></g>`;
+    };
+    // fabric drapes: 4 colours, 2 layers
+    const swag = (cx, w, col, dip, fold) => `<path d="M${cx - w} 0 H${cx + w} V6 Q${cx} ${dip * 2} ${cx - w} 6 Z" fill="${col}"/><path d="M${cx - w * .8} 4 Q${cx} ${dip * 1.5} ${cx + w * .8} 4" fill="none" stroke="${fold}" stroke-width="2.2" opacity=".55"/><path d="M${cx - w * .6} 3 Q${cx} ${dip * 1.05} ${cx + w * .6} 3" fill="none" stroke="${fold}" stroke-width="1.6" opacity=".4"/>`;
+    const drape = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120">
+      ${swag(80, 84, "#2f8f4e", 58, "#7cc58f")}${swag(240, 84, "#f2b52a", 58, "#ffe08a")}
+      ${swag(0, 84, "#d63a3f", 48, "#ff8a7a")}${swag(320, 84, "#d63a3f", 48, "#ff8a7a")}${swag(160, 84, "#ef7a26", 48, "#ffc27a")}
+    </svg>`;
+
+    // marigold toran swag with a bell at each join
+    let g = "";
+    for (let i = 0; i <= 10; i++) { const t = i / 10; g += bloom(t * 90, 5 + 22 * 4 * t * (1 - t), 6, i % 2 ? "yellow" : "orange", i === 0 || i === 10 ? 31 : 0, 44); }
+    const toran = `<svg xmlns="http://www.w3.org/2000/svg" width="90" height="56" viewBox="0 0 90 56">${D(.7, .35)}${bell(0, 8)}${bell(90, 8)}${g}</svg>`;
+
+    // vertical marigold string
+    const str = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="30" viewBox="0 0 16 30"><path d="M8 0 V30" stroke="#a36a1c" stroke-width=".8"/>${D(.7, .35)}${bloom(8, 7.5, 7.4, "yellow", 0, 48)}${bloom(8, 22.5, 7.4, "orange", 0, 48)}</svg>`;
+
+    const fern = (x, y, rot, s) => {
+      let f = `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 0 Q2 -20 0 -40" stroke="#2f6b2a" stroke-width="1.4" fill="none"/>`;
+      for (let i = 1; i <= 7; i++) { const yy = -i * 5.2, l = 9 - i * .8; f += `<ellipse cx="${-l / 2 - 1}" cy="${yy}" rx="${l / 2}" ry="1.9" transform="rotate(-28 0 ${yy})" fill="#3d8a36"/><ellipse cx="${l / 2 + 1}" cy="${yy}" rx="${l / 2}" ry="1.9" transform="rotate(28 0 ${yy})" fill="#2f7a2c"/>`; }
+      return f + `<ellipse cx="0" cy="-42" rx="1.8" ry="3.2" fill="#3d8a36"/></g>`;
+    };
+    const bed = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="100" viewBox="0 0 220 100">${D(.32, .8)}
+      ${fern(10, 100, -40, 1.3)}${fern(44, 100, 18, 1.5)}${fern(86, 100, -12, 1.6)}${fern(124, 100, 30, 1.4)}${fern(164, 100, -24, 1.6)}${fern(204, 100, 14, 1.4)}
+      ${bloom(26, 60, 17, "orange")}${bloom(68, 50, 18, "yellow")}${bloom(110, 62, 16, "orange")}${bloom(150, 48, 18, "orange")}${bloom(192, 60, 17, "yellow")}
+      ${bloom(-4, 86, 15, "orange", 99)}${bloom(216, 86, 15, "orange", 99)}${bloom(46, 88, 16, "orange")}${bloom(88, 88, 17, "orange")}${bloom(130, 90, 15, "yellow")}${bloom(172, 88, 16, "orange")}
+    </svg>`;
+
+    // paper fan
+    const fanCols = ["#d6336c", "#f08c2c", "#1f9e9a", "#f5c242"];
+    let w = "";
+    for (let i = 0; i < 24; i++) {
+      const a0 = i / 24 * Math.PI * 2, a1 = (i + 1) / 24 * Math.PI * 2;
+      w += `<path d="M50 50 L${(50 + 48 * Math.cos(a0)).toFixed(2)} ${(50 + 48 * Math.sin(a0)).toFixed(2)} A48 48 0 0 1 ${(50 + 48 * Math.cos(a1)).toFixed(2)} ${(50 + 48 * Math.sin(a1)).toFixed(2)} Z" fill="${fanCols[i % 4]}"/>`;
+    }
+    const fan = `<svg class="inv-fest-fan-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${w}
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#fff3d6" stroke-width="1.4" stroke-dasharray="2 2.4"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/>
+      <circle cx="50" cy="50" r="12" fill="#f5c242" stroke="#d6336c" stroke-width="2.4"/><circle cx="50" cy="50" r="4" fill="#d6336c"/></svg>`;
+
+    const bellEl = `<svg class="inv-fest-bell" viewBox="-7 0 14 20" aria-hidden="true" focusable="false">${bell(0, 0)}</svg>`;
+    return `<div class="inv-fest" aria-hidden="true" style="--fx-drape:${uri(drape)};--fx-toran:${uri(toran)};--fx-str:${uri(str)};--fx-bed:${uri(bed)}">
+      <div class="inv-fest-drape"></div><div class="inv-fest-toran"></div>
+      ${["l1", "l2", "r1", "r2"].map(k => `<div class="inv-fest-str inv-fest-${k}">${bellEl}</div>`).join("")}
+      <div class="inv-fest-fan inv-fest-fl">${fan}</div><div class="inv-fest-fan inv-fest-fr">${fan}</div>
+      <div class="inv-fest-bed"></div>
+    </div>`;
+  })();
+
   const ICON = {
     mehfil: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M20 5a11 11 0 1 0 7 19.6A12 12 0 0 1 20 5Z" fill="currentColor"/><path d="M24 7l.8 2.2L27 10l-2.2.8L24 13l-.8-2.2L21 10l2.2-.8Z" fill="currentColor"/></svg>`,
     social: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g></svg>`,
@@ -169,6 +269,7 @@
     const venue = INVITATION.venue || d.city;
     return `
     <article class="inv-card" id="inv-card" aria-labelledby="inv-names">
+      ${fest}
       <div class="inv-card-inner">
         ${corner.replace('class="inv-corner"', 'class="inv-corner inv-c-tl"')}
         ${corner.replace('class="inv-corner"', 'class="inv-corner inv-c-tr"')}

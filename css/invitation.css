@@ -451,3 +451,45 @@ body[data-theme="invitation"] {
   .inv-name { margin-right: -.2em; }
   .inv-when-wd { letter-spacing: .14em; margin-right: -.14em; }
 }
+
+/* ================================================================
+   Festive frame: canopy, toran, marigold strings, paper fans, flower bed
+   ================================================================ */
+.inv-card {
+  --fx-top: 132px; --fx-side: 46px; --fx-bot: 96px;
+  padding: var(--fx-top) var(--fx-side) var(--fx-bot);
+  background: radial-gradient(120% 80% at 50% 40%, #fffaf0 0%, #fbeed4 70%, #f6e2bd 100%);
+  overflow: hidden;
+}
+.inv-card-inner {
+  background: radial-gradient(120% 60% at 50% 0%, #fffdf6 0%, transparent 60%), linear-gradient(180deg, var(--inv-ivory) 0%, var(--inv-ivory-2) 100%);
+  box-shadow: 0 6px 24px -10px rgba(120, 60, 10, .35);
+  z-index: 1;
+}
+.inv-fest { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.inv-fest > * { position: absolute; }
+.inv-fest-drape { left: 0; right: 0; top: 0; height: 112px; background: var(--fx-drape) 0 0 / auto 112px repeat-x; filter: drop-shadow(0 4px 4px rgba(90, 30, 0, .25)); }
+.inv-fest-toran { left: 0; right: 0; top: -2px; height: 58px; background: var(--fx-toran) 0 0 / auto 58px round no-repeat; filter: drop-shadow(0 2px 2px rgba(90, 40, 0, .3)); }
+.inv-fest-str { top: 0; width: 17px; background: var(--fx-str) 0 0 / 17px auto repeat-y; filter: drop-shadow(0 2px 2px rgba(90, 40, 0, .25)); }
+.inv-fest-l1 { left: 6px; height: 340px; } .inv-fest-l2 { left: 25px; height: 230px; }
+.inv-fest-r1 { right: 6px; height: 340px; } .inv-fest-r2 { right: 25px; height: 230px; }
+.inv-fest-bell { position: absolute; left: 50%; bottom: -20px; width: 14px; height: 20px; margin-left: -7px; overflow: visible; }
+.inv-fest-fan { top: 58%; width: 120px; height: 120px; margin-top: -60px; filter: drop-shadow(0 4px 6px rgba(60, 20, 0, .3)); }
+.inv-fest-fan svg { width: 100%; height: 100%; }
+.inv-fest-fl { left: -60px; } .inv-fest-fr { right: -60px; }
+.inv-fest-bed { left: 0; right: 0; bottom: -4px; height: 110px; background: var(--fx-bed) 0 100% / auto 110px repeat-x; filter: drop-shadow(0 -2px 4px rgba(40, 60, 0, .2)); }
+.inv-card-inner { position: relative; }
+@media (max-width: 640px) {
+  .inv-card { --fx-top: 88px; --fx-side: 24px; --fx-bot: 62px; }
+  .inv-fest-drape { height: 74px; background-size: auto 74px; }
+  .inv-fest-toran { height: 40px; background-size: auto 40px; }
+  .inv-fest-str { width: 11px; background-size: 11px auto; }
+  .inv-fest-l1, .inv-fest-r1 { height: 190px; }
+  .inv-fest-l1 { left: 5px; } .inv-fest-l2 { display: none; } .inv-fest-r1 { right: 5px; } .inv-fest-r2 { display: none; }
+  .inv-fest-fan { width: 70px; height: 70px; margin-top: -35px; } .inv-fest-fl { left: -35px; } .inv-fest-fr { right: -35px; }
+  .inv-fest-bed { height: 76px; background-size: auto 76px; }
+}
+
+@media (min-width: 900px) { .inv-card .inv-card-inner { padding: 56px 44px 44px; } }
+@media (max-width: 480px) { .inv-card .inv-card-inner { padding: 36px 8px 28px; } }
+@media (max-width: 480px) { .inv-card .inv-hosts { font-size: 17px; } }
