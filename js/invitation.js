@@ -20,7 +20,7 @@
     // The hosts, shown at the top in formal italics: Devansh's parents first, then Mrinalini's.
     hosts: ["Vandana and Pradeep Bhasin", "Suvarna and Nandakumar Perimpilavil"],
     invite: "cordially invite you with your family\nto join the wedding celebrations of",
-    compliments: "with best compliments from Sanjana & Akash",
+    compliments: "with best compliments from Sanjana & Akash Arora",
     venue: "Essentia Luxury Hotel, Near World Cup Square,\nPipliyahana, Indore – 452016, India",
     rsvp: null,      // optional line at the foot of the card, e.g. "Kindly reply by 15 December"
     closing: null,   // optional last warm line at the foot of the card
