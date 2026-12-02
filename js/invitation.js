@@ -254,6 +254,14 @@
     });
     const first = days[0], last = days[days.length - 1];
     const nums = days.length > 1 ? `${first.num} – ${last.num}` : first.num;
+    // one day (reception-only invite): simply "January 8 2027" on one line
+    if (days.length === 1) return `<div class="inv-when" aria-label="${esc(d.dates)}">
+      <span class="inv-when-row">
+        <span class="inv-when-wd">${esc(first.month)}</span>
+        <span class="inv-when-num">${esc(first.num)}</span>
+        <span class="inv-when-wd">${esc(first.year)}</span>
+      </span>
+    </div>`;
     return `<div class="inv-when" aria-label="${esc(d.dates)}">
       <span class="inv-when-month">${esc(first.month)}</span>
       <span class="inv-when-row">
