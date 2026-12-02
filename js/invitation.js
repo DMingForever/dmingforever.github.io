@@ -18,7 +18,7 @@
    * ===================================================================================== */
   const INVITATION = {
     // The hosts, shown at the top in formal italics: Devansh's parents first, then Mrinalini's.
-    hosts: ["Pradeep and Vandana Bhasin", "Suvarna and Nandakumar Perimpilavil"],
+    hosts: ["Vandana and Pradeep Bhasin", "Suvarna and Nandakumar Perimpilavil"],
     invite: "cordially invite you with your family\nto join the wedding celebrations of",
     compliments: "with best compliments from Sanjana & Akash",
     venue: "Essentia Luxury Hotel, Near World Cup Square,\nPipliyahana, Indore – 452016, India",
