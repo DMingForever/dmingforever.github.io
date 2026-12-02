@@ -493,3 +493,6 @@ body[data-theme="invitation"] {
 @media (min-width: 900px) { .inv-card .inv-card-inner { padding: 56px 44px 44px; } }
 @media (max-width: 480px) { .inv-card .inv-card-inner { padding: 36px 8px 28px; } }
 @media (max-width: 480px) { .inv-card .inv-hosts { font-size: 17px; } }
+
+/* reception-only invite: the one celebration card sits centred */
+body[data-guest="reception"] .inv-itin-list { grid-template-columns: minmax(0, 340px); justify-content: center; }

@@ -266,7 +266,7 @@
   }
 
   function cardHtml(d) {
-    const venue = INVITATION.venue || d.city;
+    const venue = d.venue ? (INVITATION.venue || d.city) : null;   // no venue yet for the reception-only invite
     return `
     <article class="inv-card" id="inv-card" aria-labelledby="inv-names">
       ${fest}

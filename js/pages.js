@@ -59,7 +59,7 @@
           { label: "By road", value: "Ujjain is about 1 hour away, Bhopal about 3½–4 hours, Ahmedabad roughly 6–7 hours and Mumbai about 8–9 hours." }
         ] },
         { id: "stay", title: "Where to stay", icon: "stay", items: [
-          { label: "Essentia Luxury Hotel", value: "All three celebrations are here, and so are we. Please stay with us at Essentia." },
+          { label: "Essentia Luxury Hotel", value: () => DM.data.copy.stay },
           { label: "Address", value: { text: "Near World Cup Square, Pipliyahana, Indore 452016 ↗", href: "https://www.google.com/maps/search/?api=1&query=Essentia+Luxury+Hotel+World+Cup+Square+Pipliyahana+Indore" } },
           { label: "Reservations", value: { text: "reservations.indore@essentiahotels.in", href: "mailto:reservations.indore@essentiahotels.in" } },
           { label: "Phone", value: { text: "+91 731 672 5777", href: "tel:+917316725777" } },
@@ -73,7 +73,7 @@
         ] },
         { id: "know", title: "Good to know", icon: "star", items: [
           { label: "Weather", value: "Early January is lovely: sunny days around 26°C (79°F), cool nights around 10–13°C (50–55°F) and almost no rain." },
-          { label: "What to pack", value: "Light layers for the lunch, and a shawl, pashmina or light jacket for the evening events. Comfortable shoes for dancing!" },
+          { label: "What to pack", value: () => DM.data.copy.pack },
           { label: "Water", value: "Stick to sealed bottled water, and skip ice from street stalls." },
           { label: "Fun fact", value: "Indore has been ranked India’s cleanest city again and again. Try not to drop that jalebi wrapper." }
         ] }
@@ -265,7 +265,7 @@
             <h2 id="pg-tr-${s.id}" class="pg-card-title">${esc(s.title)}</h2>
           </div>
           <dl class="pg-facts">
-            ${s.items.map(it => `<div class="pg-fact"><dt>${esc(it.label)}</dt><dd>${linkOrVal(it.value)}</dd></div>`).join("")}
+            ${s.items.map(it => `<div class="pg-fact"><dt>${esc(it.label)}</dt><dd>${linkOrVal(typeof it.value === "function" ? it.value() : it.value)}</dd></div>`).join("")}
           </dl>
         </article>`).join("");
 
@@ -274,11 +274,11 @@
                  sub: `<p>${C.intro ? esc(C.intro) : "Everything you need to get to us, and around once you’re here."}</p>
                        <p class="pg-mt pg-where"><span class="pg-where-lbl">City</span> ${val(d.city, "To be announced")}</p>
                        ${d.venue ? `<div class="pg-venue">
-                         <span class="pg-where-lbl">Venue · all three celebrations</span>
+                         <span class="pg-where-lbl">${esc(d.copy.venueLabel)}</span>
                          <p class="pg-venue-name">${esc(d.venue.name)}</p>
                          <p class="pg-venue-addr">${esc(d.venue.address)}</p>
                          <a class="btn btn-ghost pg-venue-map" href="${esc(d.venue.mapUrl)}" target="_blank" rel="noopener">Open in Maps<span aria-hidden="true">↗</span></a>
-                       </div>` : ""}` })}
+                       </div>` : `<div class="pg-venue"><span class="pg-where-lbl">${esc(d.copy.venueLabel)}</span><p class="pg-venue-name">${tba()}</p></div>`}` })}
         <div class="wrap pg-travel">
           <section class="pg-glance" aria-labelledby="pg-glance-title">
             <h2 id="pg-glance-title" class="pg-section-title" data-reveal><span class="eyebrow">At a glance</span>${esc(d.dates)}</h2>
@@ -314,7 +314,7 @@
 
       const evChecks = d.events.map(e => `
         <label class="pg-check pg-ev-${esc(e.id)}">
-          <input type="checkbox" name="events" value="${esc(e.id)}">
+          <input type="checkbox" name="events" value="${esc(e.id)}"${d.events.length === 1 ? " checked" : ""}>
           <span class="pg-check-box" aria-hidden="true"></span>
           <span class="pg-check-text"><span class="pg-check-name">${esc(e.name)}</span><span class="pg-check-meta">${esc(e.kind)} · ${esc(e.day)} ${esc(e.dateShort)}</span></span>
         </label>`).join("");
@@ -504,7 +504,8 @@ ${C.faq.length ? `
         guests: yes ? guests.value : "0",
         diet: yes ? $("#pg-diet").value.trim() : "",
         note: $("#pg-note").value.trim(),
-        website: $("#pg-website").value
+        website: $("#pg-website").value,
+        invite: d.guest === "reception" ? "Reception only" : "Full"
       });
 
       const btn = $(".pg-submit");

@@ -390,3 +390,6 @@ body[data-theme="rsvp"]   { --accent: var(--marigold); --accent-2: var(--rani); 
 .pg-travel-card .pg-fact dd { margin: 6px 0 0; text-align: left; color: var(--paper); opacity: .88; font-size: 16px; line-height: 1.6; }
 .pg-travel-card .pg-fact dd a { overflow-wrap: anywhere; }
 .pg-field-hint { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+/* reception-only invite: the one "at a glance" item sits centred */
+body[data-guest="reception"] .pg-glance-list { grid-template-columns: minmax(0, 380px); justify-content: center; }

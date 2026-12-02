@@ -18,7 +18,7 @@ const EVENTS = [            // ids must match DM.data.events in js/app.js
   ["dance",  "D&M: Sip, Dine & Dance"]
 ];
 const HEADERS = ["Received", "Name", "Email", "Attending", ...EVENTS.map(e => e[1]),
-                 "Guests", "Dietary needs", "Note", "Last updated", "Times submitted"];
+                 "Guests", "Dietary needs", "Note", "Last updated", "Times submitted", "Invite"];
 const COL = Object.fromEntries(HEADERS.map((h, i) => [h, i + 1]));
 
 function doPost(e) {
@@ -40,7 +40,8 @@ function doPost(e) {
   const now = new Date();
   const values = [now, name, email, attending,
     ...EVENTS.map(([id]) => (attending === "Yes" && chosen.includes(id) ? "Yes" : "")),
-    guests, clean(p.diet, 300), clean(p.note, 1500), now, 1];
+    guests, clean(p.diet, 300), clean(p.note, 1500), now, 1,
+    p.invite === "Reception only" ? "Reception only" : "Full"];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -84,6 +85,10 @@ function sheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#2a1030").setFontColor("#fff7ea");
     sh.getRange("A:A").setNumberFormat("d mmm yyyy, h:mm am/pm");
     sh.getRange(1, COL["Last updated"], sh.getMaxRows(), 1).setNumberFormat("d mmm yyyy, h:mm am/pm");
+  }
+  // sheets created before the "Invite" column existed: add its header
+  if (sh.getRange(1, COL["Invite"]).getValue() !== "Invite") {
+    sh.getRange(1, COL["Invite"]).setValue("Invite").setFontWeight("bold").setBackground("#2a1030").setFontColor("#fff7ea");
   }
   return sh;
 }

@@ -66,11 +66,56 @@
         date: "8 January 2027",
         dateShort: "8 Jan",
         time: "8:00 PM – 12:00 AM",
-        venue: "Essentia Luxury Hotel, Indore",
+        venue: null,           // reception venue not finalised yet: shows "To be announced"
         dressCode: "Soft jewel tones",
         details: null
       }
     ]
+  };
+  // ---------- which invite this guest has ----------
+  // Reception-only guests get the link ending in ?k=<reception code>. Their browser remembers it, so the
+  // plain address keeps showing only the reception on that phone afterwards. ?k=<full code> (for the
+  // couple, e.g. after testing the reception link) switches a phone back to the full invite.
+  // Not a secret: it keeps reception guests from stumbling onto the other events, nothing more.
+  const INVITE_CODES = { reception: "68fm2v", full: "3u3gwbl9" };
+  const guest = (() => {
+    const k = new URLSearchParams(location.search).get("k");
+    try {
+      if (k === INVITE_CODES.reception) localStorage.setItem("dm-invite", "reception");
+      else if (k === INVITE_CODES.full) localStorage.removeItem("dm-invite");
+      return localStorage.getItem("dm-invite") === "reception" ? "reception" : "full";
+    } catch (_) {           // storage blocked (some in-app browsers): go by the link alone
+      return k === INVITE_CODES.reception ? "reception" : "full";
+    }
+  })();
+  data.guest = guest;
+  if (guest === "reception") {
+    data.events = data.events.filter(e => e.id === "dance");
+    data.dates = "8 January 2027";
+    data.startsAt = "2027-01-08T20:00:00+05:30";   // Sip, Dine & Dance, 8 PM India time
+    data.venue = null;      // Essentia hosts the dinner and lunch; the reception venue is still to be announced
+  }
+  // Wording that depends on how many celebrations this guest is invited to
+  data.copy = guest === "reception" ? {
+    acts: "An evening to celebrate",
+    worldsEyebrow: "One night · One world",
+    worldsTitle: "One night, <em>one</em> love story",
+    worldsLede: "Our celebration has a world of its own. Peek inside, then step through.",
+    scrollLabel: "Scroll to the celebration",
+    eventsSub: "Step inside the celebration.",
+    venueLabel: "Venue",
+    stay: "We’re staying at Essentia, and we’d love for you to stay with us too.",
+    pack: "A shawl, pashmina or light jacket for the evening. Comfortable shoes for dancing!"
+  } : {
+    acts: "A celebration in three acts",
+    worldsEyebrow: "Two days · Three worlds",
+    worldsTitle: "Three celebrations, <em>one</em> love story",
+    worldsLede: "Each celebration has a world of its own. Peek inside, then step through.",
+    scrollLabel: "Scroll to the three events",
+    eventsSub: "Scroll through each celebration, or jump straight to one.",
+    venueLabel: "Venue · welcome dinner & lunch",
+    stay: "The welcome dinner and lunch are here, and so are we. Please stay with us at Essentia.",
+    pack: "Light layers for the lunch, and a shawl, pashmina or light jacket for the evening events. Comfortable shoes for dancing!"
   };
   data.eventById = Object.fromEntries(data.events.map(e => [e.id, e]));
 
@@ -115,7 +160,9 @@
   function parse() {
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     const page = $(`#page-${parts[0]}`) ? parts[0] : "home";
-    return { page, sub: parts[1] || null };
+    let sub = parts[1] || null;
+    if (page === "events" && sub && !data.eventById[sub]) { sub = null; history.replaceState(null, "", "#/events"); }
+    return { page, sub };
   }
 
   function renderOnce(id, el, m) {
@@ -162,7 +209,7 @@
         document.body.dataset.theme = "events";
       }
     }
-    document.title = page === "home" ? "Devansh weds Mrinalini · 7–8 January 2027"
+    document.title = page === "home" ? `Devansh weds Mrinalini · ${data.dates.replace(/ – /, "–")}`
       : `${$(`.tab[data-tab="${page}"] .tab-label`)?.textContent || ""} · Devansh & Mrinalini`;
   }
 
@@ -203,8 +250,27 @@
     }, { passive: true });
   }
 
+  // ---------- events page shell + footer, from this guest's events ----------
+  function buildShell() {
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const SW = { mehfil: "7 Jan · 8 PM", social: "8 Jan · 12 – 3 PM", dance: "8 Jan · 8 PM – 12 AM" };
+    const evPage = $("#page-events");
+    $(".events-eyebrow", evPage).textContent = data.copy.worldsEyebrow;
+    $(".events-sub", evPage).textContent = data.copy.eventsSub;
+    const sw = $(".event-switcher", evPage);
+    if (data.events.length > 1) {
+      sw.innerHTML = data.events.map(e => `<a href="#/events/${esc(e.id)}" data-jump="${esc(e.id)}"><span class="sw-date">${esc(SW[e.id] || `${e.dateShort} · ${e.time}`)}</span><span class="sw-name">${esc(e.short)}</span></a>`).join("");
+    } else sw.remove();
+    evPage.insertAdjacentHTML("beforeend", data.events.map(e =>
+      `<article class="event-world" id="event-${esc(e.id)}" data-event="${esc(e.id)}" aria-label="${esc(e.name)}"></article>`).join(""));
+    const foot = $(".foot-meta");
+    if (foot) foot.textContent = `${data.dates} · Made with love (and a lot of marigolds)`;
+    document.body.dataset.guest = guest;
+  }
+
   // ---------- start ----------
   function start() {
+    buildShell();
     if (DM.shot) document.documentElement.classList.add("shot");
     navScroll();
     addEventListener("hashchange", route);

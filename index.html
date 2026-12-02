@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Devansh weds Mrinalini · 7–8 January 2027</title>
-  <meta name="description" content="Devansh Bhasin weds Mrinalini Nandakumar. Two days, three celebrations: a mehfil, a sunshine social and a neon night, 7–8 January 2027.">
+  <title>Devansh weds Mrinalini · January 2027</title>
+  <meta name="description" content="Devansh Bhasin weds Mrinalini Nandakumar · Indore, January 2027. You’re invited!">
   <meta name="theme-color" content="#0b0614">
   <!-- keep the site out of search engines: only people with the link should find it -->
   <meta name="robots" content="noindex, nofollow, noarchive">
@@ -13,14 +13,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cinzel:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css?v=202612020440">
-  <link rel="stylesheet" href="css/home.css?v=202612020440">
-  <link rel="stylesheet" href="css/events.css?v=202612020440">
-  <link rel="stylesheet" href="css/events/mehfil.css?v=202612020440">
-  <link rel="stylesheet" href="css/events/social.css?v=202612020440">
-  <link rel="stylesheet" href="css/events/dance.css?v=202612020440">
-  <link rel="stylesheet" href="css/invitation.css?v=202612020440">
-  <link rel="stylesheet" href="css/pages.css?v=202612020440">
+  <link rel="stylesheet" href="css/base.css?v=202612020600">
+  <link rel="stylesheet" href="css/home.css?v=202612020600">
+  <link rel="stylesheet" href="css/events.css?v=202612020600">
+  <link rel="stylesheet" href="css/events/mehfil.css?v=202612020600">
+  <link rel="stylesheet" href="css/events/social.css?v=202612020600">
+  <link rel="stylesheet" href="css/events/dance.css?v=202612020600">
+  <link rel="stylesheet" href="css/invitation.css?v=202612020600">
+  <link rel="stylesheet" href="css/pages.css?v=202612020600">
 </head>
 <body data-page="home" data-theme="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
     <nav class="tabs" aria-label="Sections">
       <a class="tab" href="#/home" data-tab="home"><span class="tab-ico" aria-hidden="true">✦</span><span class="tab-label">Home</span></a>
       <a class="tab" href="#/events" data-tab="events"><span class="tab-ico" aria-hidden="true">☾</span><span class="tab-label">Events</span></a>
-      <a class="tab" href="#/invitation" data-tab="invitation"><span class="tab-ico" aria-hidden="true">✉</span><span class="tab-label">Invitation</span></a>
+      <a class="tab" href="#/invitation" data-tab="invitation"><span class="tab-ico" aria-hidden="true">✉</span><span class="tab-label" data-short="Invite">Invitation</span></a>
       <a class="tab" href="#/story" data-tab="story"><span class="tab-ico" aria-hidden="true">❦</span><span class="tab-label">Our Story</span></a>
       <a class="tab" href="#/travel" data-tab="travel"><span class="tab-ico" aria-hidden="true">✈</span><span class="tab-label">Travel</span></a>
       <a class="tab" href="#/rsvp" data-tab="rsvp"><span class="tab-ico" aria-hidden="true">♡</span><span class="tab-label">RSVP</span></a>
@@ -46,21 +46,15 @@
     <!-- HOME (rendered by js/home.js) -->
     <section class="page" id="page-home" data-page="home" aria-label="Home"></section>
 
-    <!-- EVENTS: three themed worlds. Shell here; each world rendered by js/events/<id>.js -->
+    <!-- EVENTS: themed worlds. Shell here; the switcher and one <article> per event this guest is invited to
+         are added by js/app.js (buildShell), and each world is rendered by js/events/<id>.js -->
     <section class="page" id="page-events" data-page="events" aria-labelledby="events-title" hidden>
       <div class="events-intro">
-        <p class="eyebrow">Two days · Three worlds</p>
+        <p class="eyebrow events-eyebrow"></p>
         <h1 id="events-title" class="events-title">The <em>Festivities</em></h1>
-        <p class="events-sub">Scroll through each celebration, or jump straight to one.</p>
+        <p class="events-sub"></p>
       </div>
-      <nav class="event-switcher" aria-label="Jump to an event">
-        <a href="#/events/mehfil" data-jump="mehfil"><span class="sw-date">7 Jan · 8 PM</span><span class="sw-name">Mehfil Night</span></a>
-        <a href="#/events/social" data-jump="social"><span class="sw-date">8 Jan · 12 – 3 PM</span><span class="sw-name">D&amp;M Social</span></a>
-        <a href="#/events/dance" data-jump="dance"><span class="sw-date">8 Jan · 8 PM – 12 AM</span><span class="sw-name">Sip, Dine &amp; Dance</span></a>
-      </nav>
-      <article class="event-world" id="event-mehfil" data-event="mehfil" aria-label="D&amp;M Mehfil Night"></article>
-      <article class="event-world" id="event-social" data-event="social" aria-label="D&amp;M Social"></article>
-      <article class="event-world" id="event-dance" data-event="dance" aria-label="D&amp;M: Sip, Dine &amp; Dance"></article>
+      <nav class="event-switcher" aria-label="Jump to an event"></nav>
     </section>
 
     <!-- INVITATION (rendered by js/invitation.js) -->
@@ -74,17 +68,17 @@
 
   <footer class="site-foot">
     <p class="foot-names">Devansh <span>&amp;</span> Mrinalini</p>
-    <p class="foot-meta">7 – 8 January 2027 · Made with love (and a lot of marigolds)</p>
+    <p class="foot-meta">Made with love (and a lot of marigolds)</p>
     <p class="foot-credit">And a huge thank-you to Claude Opus 5.5. We couldn’t have done this without you.</p>
   </footer>
 
   <!-- core first: defines window.DM and the event data -->
-  <script src="js/app.js?v=202612020440"></script>
-  <script src="js/home.js?v=202612020440"></script>
-  <script src="js/events/mehfil.js?v=202612020440"></script>
-  <script src="js/events/social.js?v=202612020440"></script>
-  <script src="js/events/dance.js?v=202612020440"></script>
-  <script src="js/invitation.js?v=202612020440"></script>
-  <script src="js/pages.js?v=202612020440"></script>
+  <script src="js/app.js?v=202612020600"></script>
+  <script src="js/home.js?v=202612020600"></script>
+  <script src="js/events/mehfil.js?v=202612020600"></script>
+  <script src="js/events/social.js?v=202612020600"></script>
+  <script src="js/events/dance.js?v=202612020600"></script>
+  <script src="js/invitation.js?v=202612020600"></script>
+  <script src="js/pages.js?v=202612020600"></script>
 </body>
 </html>

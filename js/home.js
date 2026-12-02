@@ -428,7 +428,7 @@
             <svg class="hm-toran" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMin slice" focusable="false">${toran(1440, -4, 10, 22, 4)}</svg>
           </div>
           <div class="hm-hero-inner">
-            <p class="hm-eyebrow"><span class="hm-mono">${esc(d.monogram)}</span> <span class="hm-sep" aria-hidden="true">·</span> A celebration in three acts</p>
+            <p class="hm-eyebrow"><span class="hm-mono">${esc(d.monogram)}</span> <span class="hm-sep" aria-hidden="true">·</span> ${esc(d.copy.acts)}</p>
             <h1 class="hm-names" id="hm-title"><span class="hm-n">${B}</span><span class="hm-amp">&amp;</span><span class="hm-n">${G}</span></h1>
             <p class="hm-weds"><span>${B} ${esc(d.groom.last)}</span> <em>weds</em> <span>${G} ${esc(d.bride.last)}</span></p>
             <p class="hm-dates"><span class="hm-dot-l"></span>${esc(d.dates)}<span class="hm-dot-r"></span></p>
@@ -447,7 +447,7 @@
               <a class="btn btn-ghost" href="#/events">See the events</a>
             </div>
           </div>
-          <button type="button" class="hm-scroll" aria-label="Scroll to the three events"><span></span></button>
+          <button type="button" class="hm-scroll" aria-label="${esc(d.copy.scrollLabel)}"><span></span></button>
         </section>
 
         <div class="hm-marquee" aria-hidden="true"><div class="hm-marquee-track">
@@ -456,9 +456,9 @@
 
         <section class="hm-worlds" id="hm-worlds" aria-labelledby="hm-worlds-title">
           <div class="hm-head" data-reveal>
-            <p class="eyebrow">Two days · Three worlds</p>
-            <h2 class="hm-h2" id="hm-worlds-title">Three celebrations, <em>one</em> love story</h2>
-            <p class="hm-lede">Each celebration has a world of its own. Peek inside, then step through.</p>
+            <p class="eyebrow">${esc(d.copy.worldsEyebrow)}</p>
+            <h2 class="hm-h2" id="hm-worlds-title">${d.copy.worldsTitle}</h2>
+            <p class="hm-lede">${esc(d.copy.worldsLede)}</p>
           </div>
           <div class="hm-cards">${d.events.map(card).join("")}</div>
         </section>

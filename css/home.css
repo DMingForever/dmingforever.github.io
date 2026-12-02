@@ -474,3 +474,6 @@
   .hm-hero-mandala, .hm-hero-lasers span, .hm-marquee-track, .hm-sway, .hm-spin, .hm-twinkle, .hm-scroll span::after, .hm-hero-inner > * { animation: none; }
 }
 .hm-sep { color: var(--marigold); font-weight: 700; margin: 0 .1em; }
+
+/* reception-only invite: the one celebration card sits centred */
+body[data-guest="reception"] .hm-cards { grid-template-columns: minmax(0, 440px); justify-content: center; }

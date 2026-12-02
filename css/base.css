@@ -36,7 +36,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 12px); }
 body {
   margin: 0;
   min-height: 100vh;
@@ -128,7 +128,7 @@ body.intro-playing .site-nav { transform: translateY(-110%); }
 
 /* phones: brand on top, tabs become a bottom tab bar (easy thumb reach) */
 @media (max-width: 860px) {
-  :root { --nav-h: 56px; --tabbar-h: calc(64px + env(safe-area-inset-bottom)); }
+  :root { --nav-h: 56px; --tabbar-h: calc(66px + env(safe-area-inset-bottom)); }
   .site-nav { justify-content: center; }
   .tabs {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
@@ -141,12 +141,19 @@ body.intro-playing .site-nav { transform: translateY(-110%); }
     transition: background-color .6s var(--ease), transform .6s var(--ease);
   }
   body.intro-playing .tabs { transform: translateY(110%); }
-  .tab { flex: 1; min-width: 0; flex-direction: column; gap: 2px; padding: 6px 2px; border-radius: 14px; font-size: 9px; letter-spacing: .05em; }
-  .tab-label { white-space: nowrap; }
+  .tab { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 1px; border-radius: 14px; font-size: 9px; letter-spacing: .04em; overflow: hidden; }
+  /* labels wrap by word ("Our / Story") instead of spilling into the next tab when Android enlarges text */
+  .tab-label { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; overflow-wrap: normal; }
   .tab-ico { display: block; font-size: 18px; line-height: 1.2; }
   .tab[aria-current="page"] { color: var(--accent); }
   .tab[aria-current="page"]::after { bottom: auto; top: 0; }
   body { padding-bottom: var(--tabbar-h); }
+}
+/* very narrow screens (e.g. Android display zoom): short label so "Invitation" never collides */
+@media (max-width: 345px) {
+  .tab { letter-spacing: .02em; }
+  .tab-label[data-short] { font-size: 0; }
+  .tab-label[data-short]::after { content: attr(data-short); font-size: 9px; }
 }
 
 /* ---------- pages ---------- */
