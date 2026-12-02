@@ -407,7 +407,7 @@ body[data-theme="invitation"] {
 .inv-letter-names { font-family: var(--inv-caps); font-size: clamp(16px, 3.6vw, 24px); letter-spacing: .22em; }
 .inv-letter-names span { font-family: var(--inv-formal); font-style: italic; letter-spacing: 0; margin: 0 .3em; }
 
-.inv-ganpati { display: block; width: 132px; height: auto; aspect-ratio: 200 / 232; color: var(--inv-gold); margin: 0 auto 16px; overflow: visible; }
+.inv-ganpati { display: block; width: 132px; height: auto; aspect-ratio: 779 / 811; color: var(--inv-gold); margin: 0 auto 16px; overflow: visible; }
 @media (max-width: 640px) { .inv-ganpati { width: 108px; } }
 .inv-hosts {
   margin: 0; font-family: var(--inv-formal); font-style: italic; font-weight: 600;
