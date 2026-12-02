@@ -20,7 +20,7 @@
     // The hosts, shown at the top in formal italics: Devansh's parents first, then Mrinalini's.
     hosts: ["Vandana and Pradeep Bhasin", "Suvarna and Nandakumar Perimpilavil"],
     invite: "cordially invite you with your family\nto join the wedding celebrations of",
-    compliments: "with best compliments from Sanjana & Akash Arora",
+    compliments: "with best compliments from Sanjana &\u00a0Akash\u00a0Arora",
     venue: "Essentia Luxury Hotel, Near World Cup Square,\nPipliyahana, Indore – 452016, India",
     rsvp: null,      // optional line at the foot of the card, e.g. "Kindly reply by 15 December"
     closing: null,   // optional last warm line at the foot of the card
@@ -80,18 +80,67 @@
     dance: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" fill="currentColor"/><path d="M26 21c.4 2.6 1.4 3.6 4 4-2.6.4-3.6 1.4-4 4-.4-2.6-1.4-3.6-4-4 2.6-.4 3.6-1.4 4-4Z" fill="currentColor"/></svg>`
   };
 
-  // A small kolam: loops drawn around a grid of dots, as on a threshold at dawn
-  const kolam = (() => {
-    const dots = [], loops = [];
-    for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) if (Math.abs(r) + Math.abs(c) <= 2) dots.push([60 + c * 14, 60 + r * 14]);
-    for (const [x, y] of dots) loops.push(`<path d="M${x} ${y - 9} C${x + 9} ${y - 9} ${x + 9} ${y + 9} ${x} ${y + 9} C${x - 9} ${y + 9} ${x - 9} ${y - 9} ${x} ${y - 9}Z" transform="rotate(45 ${x} ${y})"/>`);
-    return `<svg class="inv-kolam" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" stroke-width="1.3">${loops.join("")}
-        <path d="M60 16 L104 60 L60 104 L16 60Z" stroke-width=".9"/></g>
-      <g fill="currentColor">${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7"/>`).join("")}
-        <circle cx="60" cy="8" r="2.2"/><circle cx="60" cy="112" r="2.2"/><circle cx="8" cy="60" r="2.2"/><circle cx="112" cy="60" r="2.2"/></g>
-    </svg>`;
-  })();
+  // Ganpati in a filigree medallion, an original gold line drawing, to bless the card
+  const ganpati = `<svg class="inv-ganpati" viewBox="0 0 200 232" role="img" aria-label="Lord Ganesha" focusable="false">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <!-- medallion frame -->
+  <ellipse cx="100" cy="122" rx="78" ry="94" stroke-width="1.5"/>
+  <ellipse cx="100" cy="122" rx="72" ry="88" stroke-width=".6" stroke-dasharray="1 3.2"/>
+  <g id="inv-gsc" stroke-width="1.3">
+   <path d="M22 122 C12 114 12 100 22 94 C30 90 36 98 30 104 C27 107 23 104 25 101"/>
+   <path d="M22 122 C12 130 12 144 22 150 C30 154 36 146 30 140 C27 137 23 140 25 143"/>
+   <path d="M22 122 H8"/><circle cx="6" cy="122" r="1.8" fill="currentColor" stroke="none"/>
+   <path d="M34 62 C24 58 22 46 30 42 C36 40 40 46 36 50"/><path d="M34 62 C30 54 32 48 38 46" stroke-width=".8"/>
+   <path d="M34 182 C24 186 22 198 30 202 C36 204 40 198 36 194"/><path d="M34 182 C30 190 32 196 38 198" stroke-width=".8"/>
+   <path d="M44 48 C40 42 44 36 50 38" stroke-width=".9"/>
+  </g>
+  <use href="#inv-gsc" transform="translate(200 0) scale(-1 1)"/>
+  <!-- top crest -->
+  <path d="M100 30 C92 22 92 12 100 4 C108 12 108 22 100 30Z" fill="currentColor" fill-opacity=".22" stroke-width="1.3"/>
+  <path d="M100 28 C88 28 78 22 74 12 C84 12 94 16 100 28Z M100 28 C112 28 122 22 126 12 C116 12 106 16 100 28Z" stroke-width="1.1"/>
+  <path d="M56 36 C70 28 84 28 94 30 M144 36 C130 28 116 28 106 30" stroke-width="1.1"/>
+  <!-- bottom crest -->
+  <path d="M100 214 C94 220 94 226 100 229 C106 226 106 220 100 214Z" fill="currentColor" fill-opacity=".22" stroke-width="1.1"/>
+  <path d="M58 208 C72 218 88 220 96 218 M142 208 C128 218 112 220 104 218" stroke-width="1.1"/>
+
+  <!-- Ganesha (original line drawing) -->
+  <g stroke-width="2">
+   <!-- mukut -->
+   <path d="M80 72 Q100 65 120 72"/>
+   <path d="M82 71 C82 57 90 47 100 41 C110 47 118 57 118 71"/>
+   <path d="M86 59 Q100 53 114 59" stroke-width="1.2"/>
+   <path d="M91 49 Q100 45 109 49" stroke-width="1.1"/>
+   <path d="M100 41 C98 37 98 35 100 32 C102 35 102 37 100 41Z" fill="currentColor"/>
+   <circle cx="100" cy="64" r="2.4" fill="currentColor" stroke="none"/>
+   <!-- ears -->
+   <g id="inv-gear">
+    <path d="M82 76 C70 63 50 64 44 80 C39 95 46 109 57 115 C65 119 75 116 80 109"/>
+    <path d="M77 82 C68 75 56 79 54 90 C53 100 60 106 68 105" stroke-width="1.1"/>
+   </g>
+   <use href="#inv-gear" transform="translate(200 0) scale(-1 1)"/>
+   <!-- face -->
+   <path d="M97 74 Q100 84 103 74" stroke-width="1.5"/>
+   <path d="M86 87 q5 -4 10 0 M104 87 q5 -4 10 0" stroke-width="1.7"/>
+   <path d="M80 109 C84 116 89 118 93 118 M120 109 C116 116 111 118 107 118" stroke-width="1.5"/>
+   <!-- trunk curling to the left -->
+   <path d="M106 92 C108 112 106 130 96 142 C88 150 76 148 74 140 C72 132 80 128 84 134"/>
+   <path d="M94 92 C95 108 94 122 88 131"/>
+   <path d="M95 101 q5 2 10 0 M95 109 q5 2 10 0" stroke-width=".9"/>
+   <!-- tusk -->
+   <path d="M108 113 C116 115 118 121 115 127" stroke-width="1.7"/>
+   <!-- body -->
+   <path d="M71 116 C62 130 62 150 70 163 M129 116 C138 130 138 150 130 163"/>
+   <path d="M82 160 C90 175 110 175 118 160" stroke-width="1.6"/>
+   <circle cx="100" cy="166" r="1.6" fill="currentColor" stroke="none"/>
+   <!-- seated legs -->
+   <path d="M62 174 C74 166 92 170 100 178 C108 170 126 166 138 174 C130 184 112 186 100 182 C88 186 70 184 62 174Z"/>
+   <!-- lotus seat -->
+   <path d="M60 189 Q100 200 140 189" stroke-width="1.4"/>
+   <path d="M100 191 C93 197 93 204 100 208 C107 204 107 197 100 191Z" stroke-width="1.3" fill="currentColor" fill-opacity=".18"/>
+   <path d="M96 203 C86 205 78 201 74 195 M104 203 C114 205 122 201 126 195" stroke-width="1.2"/>
+  </g>
+</g>
+</svg>`;
 
   const divider = `<svg class="inv-divider" viewBox="0 0 240 20" aria-hidden="true" focusable="false">
     <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 10 H96"/><path d="M144 10 H236"/>
@@ -201,7 +250,7 @@
           </figure>`}
 
           <div class="inv-text">
-            ${kolam}
+            ${ganpati}
             <p class="inv-hosts">${INVITATION.hosts.map(esc).join(` <span class="inv-hosts-amp">&amp;</span><br>`)}</p>
             <p class="inv-invite">${lines(INVITATION.invite)}</p>
             <h2 class="inv-names" id="inv-names" tabindex="-1">
