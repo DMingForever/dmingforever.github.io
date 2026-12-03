@@ -496,3 +496,11 @@ body[data-theme="invitation"] {
 
 /* reception-only invite: the one celebration card sits centred */
 body[data-guest="reception"] .inv-itin-list { grid-template-columns: minmax(0, 340px); justify-content: center; }
+
+/* grandparents' line under each name */
+.inv-names .inv-lineage {
+  display: block; max-width: 100%; margin: 4px auto 2px; text-align: center; white-space: pre-line; text-wrap: balance;
+  font-family: var(--inv-formal); font-style: italic; font-weight: 500; font-size: clamp(14px, 1.45vw, 17px);
+  line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--inv-gold-ink); opacity: .9;
+}
+.inv-names .inv-amp { margin: 6px 0 2px; }
