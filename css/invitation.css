@@ -499,8 +499,10 @@ body[data-guest="reception"] .inv-itin-list { grid-template-columns: minmax(0, 3
 
 /* grandparents' line under each name */
 .inv-names .inv-lineage {
-  display: block; max-width: 100%; margin: 4px auto 2px; text-align: center; white-space: pre-line; text-wrap: balance;
-  font-family: var(--inv-formal); font-style: italic; font-weight: 500; font-size: clamp(14px, 1.45vw, 17px);
+  display: block; max-width: 100%; margin: 4px auto 2px; text-align: center; white-space: nowrap;
+  font-family: var(--inv-formal); font-style: italic; font-weight: 500; font-size: 15px;
   line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--inv-gold-ink); opacity: .9;
 }
 .inv-names .inv-amp { margin: 6px 0 2px; }
+/* phones: the full line is too long to fit readably, so it splits into two lines, one per grandparent */
+@media (max-width: 600px) { .inv-names .inv-lineage { font-size: 14px; } .inv-lineage-part { display: block; } }

@@ -20,10 +20,10 @@
     // The hosts, shown at the top in formal italics: Devansh's parents first, then Mrinalini's.
     hosts: ["Vandana and Pradeep Bhasin", "Suvarna and Nandakumar Perimpilavil"],
     invite: "cordially invite you with your family\nto join the wedding celebrations of",
-    // shown in small italics under each name
+    // shown in small italics under each name: one line on wider screens, split into these two parts on phones
     lineage: {
-      groom: "Grandson of Smt. Kamlesh Bhasin\n& Late Shri Badrinath Bhasin",
-      bride: "Granddaughter of Late Smt. Sarada Menon\n& Late Shri Ramakrishnan Menon"
+      groom: ["Grandson of Smt. Kamlesh Bhasin", "& Late Shri Badrinath Bhasin"],
+      bride: ["Granddaughter of Late Smt. Sarada Menon", "& Late Shri Ramakrishnan Menon"]
     },
     compliments: "with best compliments from Sanjana &\u00a0Akash\u00a0Arora",
     venue: "Essentia Luxury Hotel, Near World Cup Square,\nPipliyahana, Indore – 452016, India",
@@ -53,6 +53,7 @@
   }
 
   const PLACEHOLDER = { venue: "Venue to be announced" };
+  const lineage = parts => [].concat(parts).map(p => `<span class="inv-lineage-part">${esc(p)}</span>`).join(" ");
 
   /* ===================================================================================== */
 
@@ -310,10 +311,10 @@
             <p class="inv-invite">${lines(INVITATION.invite)}</p>
             <h2 class="inv-names" id="inv-names" tabindex="-1">
               <span class="inv-name">${esc(d.groom.first)}</span>
-              ${INVITATION.lineage?.groom ? `<span class="inv-lineage">${esc(INVITATION.lineage.groom)}</span>` : ""}
+              ${INVITATION.lineage?.groom ? `<span class="inv-lineage">${lineage(INVITATION.lineage.groom)}</span>` : ""}
               <span class="inv-amp" aria-label="and">&amp;</span>
               <span class="inv-name">${esc(d.bride.first)}</span>
-              ${INVITATION.lineage?.bride ? `<span class="inv-lineage">${esc(INVITATION.lineage.bride)}</span>` : ""}
+              ${INVITATION.lineage?.bride ? `<span class="inv-lineage">${lineage(INVITATION.lineage.bride)}</span>` : ""}
             </h2>
             ${dateBlock(d)}
             ${INVITATION.compliments ? `<p class="inv-compliments">${lines(INVITATION.compliments)}</p>` : ""}
