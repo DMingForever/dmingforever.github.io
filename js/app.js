@@ -65,7 +65,7 @@
         day: "Friday",
         date: "8 January 2027",
         dateShort: "8 Jan",
-        time: "8:00 PM – 12:00 AM",
+        time: "8:00 PM onwards",
         venue: null,           // reception venue not finalised yet: shows "To be announced"
         dressCode: "Soft jewel tones",
         details: null
@@ -253,7 +253,7 @@
   // ---------- events page shell + footer, from this guest's events ----------
   function buildShell() {
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const SW = { mehfil: "7 Jan · 8 PM", social: "8 Jan · 12 – 3 PM", dance: "8 Jan · 8 PM – 12 AM" };
+    const SW = { mehfil: "7 Jan · 8 PM", social: "8 Jan · 12 – 3 PM", dance: "8 Jan · 8 PM" };
     const evPage = $("#page-events");
     $(".events-eyebrow", evPage).textContent = data.copy.worldsEyebrow;
     $(".events-sub", evPage).textContent = data.copy.eventsSub;

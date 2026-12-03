@@ -198,7 +198,7 @@
   const WORLDS = {
     mehfil: { tag: "An intimate dinner, velvet indigo and a Sufi-night glow.", art: artMehfil },
     social: { tag: "Sunshine, acid brights and a day-trip rave.", art: artSocial },
-    dance:  { tag: "A neon canopy, an electric forest, and the dance floor till midnight.", art: artDance }
+    dance:  { tag: "A neon canopy, an electric forest, and the dance floor till late.", art: artDance }
   };
 
   function tbaOr(text, label) {

@@ -346,7 +346,7 @@
     const items = [
       ["sip", "Sip", "Raise a glass as the forest begins to glow.", C.cyan],
       ["dine", "Dine", "Gather round and feast beneath the canopy.", C.pink],
-      ["dance", "Dance", "Then the floor lights up, and we dance till midnight.", C.lime]
+      ["dance", "Dance", "Then the floor lights up, and we dance all night.", C.lime]
     ];
     return items.map(([k, t, line, c], i) => `
       <li class="df-card" data-reveal style="--d:${i * 140}ms;--c:${c}">
@@ -475,7 +475,7 @@
               <span class="df-when-day">${esc(e.day)}, ${esc(e.date)}</span>
               <span class="df-when-time">${esc(e.time)}</span>
             </p>
-            <p class="df-mood" data-reveal style="--d:760ms">The sun sets, the forest wakes, and the dance floor is ours until midnight.</p>
+            <p class="df-mood" data-reveal style="--d:760ms">The sun sets, the forest wakes, and the dance floor is ours all night.</p>
             <div class="df-ctas" data-reveal style="--d:860ms">
               <button type="button" class="btn df-btn df-to-details">The night at a glance</button>
             </div>
