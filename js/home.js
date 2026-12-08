@@ -197,7 +197,7 @@
   // ================================================================ HOME
   const WORLDS = {
     mehfil: { tag: "An intimate dinner, velvet indigo and a Sufi-night glow.", art: artMehfil },
-    social: { tag: "Sunshine, acid brights and a day-trip rave.", art: artSocial },
+    social: { tag: "The dhol, the baraat, the pheras and a long shaadi lunch.", art: artSocial },
     dance:  { tag: "A neon canopy, an electric forest, and the dance floor till late.", art: artDance }
   };
 
@@ -241,25 +241,27 @@
     </svg>`;
   }
 
+  // D&M Shaadi: a festive mandap with a marigold string, the sacred fire and drifting petals
   function artSocial() {
-    const rays = ring(18, 0, a => `<path d="M-7 -70L0 -104L7 -70Z" transform="rotate(${r1(a)})"/>`);
-    const wave = (y, amp, fill) => {
-      let d = `M0 ${y}`;
-      for (let x = 0; x <= 400; x += 50) d += `Q${x + 25} ${y + (x / 50 % 2 ? amp : -amp)} ${x + 50} ${y}`;
-      return `<path d="${d}V250H0Z" fill="${fill}"/>`;
-    };
-    const dots = [];
-    for (let y = 14; y < 110; y += 14) for (let x = 14; x < 120; x += 14) if (x + y < 130) dots.push(`<circle cx="${x}" cy="${y}" r="${r1(3.2 - (x + y) / 50)}"/>`);
-    const rosette = (x, y, sc, col, fill) => `<g transform="translate(${x} ${y}) scale(${sc})" fill="${fill}" stroke="${col}" stroke-width="${r1(2 / sc)}">${ring(8, 0, a => `<path d="${petal(4, 20, 7)}" transform="rotate(${a})"/>`)}<circle r="4" fill="${col}" stroke="none"/></g>`;
+    let scal = "", petals = "", beads = "";
+    const pal = ["#e0218a", "#ff9f1c", "#2e8b57", "#ffc93c"];
+    for (let i = 0; i < 6; i++) scal += `<path d="M${70 + i * 43.3} 70 Q${91.6 + i * 43.3} 96 ${113.3 + i * 43.3} 70" fill="none" stroke="${pal[i % 4]}" stroke-width="7" stroke-linecap="round"/>`;
+    for (let i = 0; i <= 22; i++) { const x = i * 400 / 22, y = 8 + Math.sin(i / 22 * Math.PI) * 26; beads += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${i % 2 ? 6.5 : 8}" fill="${i % 3 ? "#ff9f1c" : "#ffc93c"}" stroke="#d2600a" stroke-width="1.5"/>`; }
+    [[40, 150, 20], [356, 120, -30], [300, 210, 50], [86, 222, 10], [348, 52, 70], [56, 96, -40]].forEach(([x, y, r], i) =>
+      petals += `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.5" transform="rotate(${r} ${x} ${y})" fill="${["#e0218a", "#ff9f1c", "#c8102e"][i % 3]}"/>`);
+    const pillar = x => `<rect x="${x - 11}" y="70" width="22" height="160" rx="3" fill="#c8102e"/>${[0, 1, 2, 3, 4].map(k => `<rect x="${x - 11}" y="${86 + k * 30}" width="22" height="6" fill="#ffc93c"/>`).join("")}<rect x="${x - 16}" y="62" width="32" height="12" rx="3" fill="#ffc93c"/><rect x="${x - 17}" y="226" width="34" height="12" rx="3" fill="#ffc93c"/>`;
     return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="hm-so-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff04a"/><stop offset=".55" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff3f9e"/></linearGradient></defs>
-      <rect width="400" height="250" fill="url(#hm-so-bg)"/>
-      <g fill="#ff2e88" opacity=".45">${dots.join("")}</g>
-      <g transform="translate(210 150)"><g class="hm-spin" fill="#fff8b0">${rays}</g>
-        <circle r="60" fill="#fff8b0"/><circle r="48" fill="#ffe14a"/></g>
-      ${rosette(66, 148, 1.3, "#1a0d10", "none")}${rosette(352, 78, 1.1, "#1a0d10", "#ff2e88")}${rosette(326, 168, .8, "#ffffff", "none")}${rosette(118, 72, .6, "#ffffff", "#19e3ff")}
-      ${wave(196, 10, "#19e3ff")}${wave(212, 9, "#b8ff2e")}${wave(228, 8, "#ff2e88")}
-      <path d="M300 34l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#1a0d10"/>
+      <defs><linearGradient id="hm-sd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3e4"/><stop offset=".55" stop-color="#fff0d9"/><stop offset="1" stop-color="#ffc98a"/></linearGradient></defs>
+      <rect width="400" height="250" fill="url(#hm-sd-bg)"/>
+      <path d="M58 70 Q200 10 342 70Z" fill="#c8102e"/><path d="M70 70 Q200 22 330 70" fill="none" stroke="#ffc93c" stroke-width="5"/>
+      ${scal}${pillar(70)}${pillar(330)}
+      <g transform="translate(200 186)">
+        <path d="M0 -70 C20 -46 30 -30 22 -10 C16 4 -16 4 -22 -10 C-30 -30 -10 -42 0 -70Z" fill="#ff7a00"/>
+        <path d="M1 -52 C13 -36 18 -24 12 -12 C8 -3 -9 -3 -12 -12 C-16 -24 -6 -33 1 -52Z" fill="#ffc93c"/>
+        <path d="M-40 0 H40 L34 14 H-34Z" fill="#c8102e"/><path d="M-34 14 H34 L30 26 H-30Z" fill="#e0218a"/><path d="M-30 26 H30 L27 36 H-27Z" fill="#ffc93c"/>
+        <ellipse cx="0" cy="16" rx="78" ry="30" fill="none" stroke="#e0218a" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+      </g>
+      ${beads}${petals}
     </svg>`;
   }
 

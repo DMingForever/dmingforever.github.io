@@ -171,6 +171,8 @@
       <circle cx="50" cy="50" r="30" fill="none" stroke="#fff3d6" stroke-width=".8" opacity=".7"/>
       <circle cx="50" cy="50" r="12" fill="#f5c242" stroke="#d6336c" stroke-width="2.4"/><circle cx="50" cy="50" r="4" fill="#d6336c"/></svg>`;
 
+    // shared with the D&M Shaadi world so its garlands match the invitation's marigolds
+    window.DM.festArt = { drape: uri(drape), toran: uri(toran), str: uri(str), bed: uri(bed) };
     const bellEl = `<svg class="inv-fest-bell" viewBox="-7 0 14 20" aria-hidden="true" focusable="false">${bell(0, 0)}</svg>`;
     return `<div class="inv-fest" aria-hidden="true" style="--fx-drape:${uri(drape)};--fx-toran:${uri(toran)};--fx-str:${uri(str)};--fx-bed:${uri(bed)}">
       <div class="inv-fest-drape"></div><div class="inv-fest-toran"></div>
@@ -182,7 +184,7 @@
 
   const ICON = {
     mehfil: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M20 5a11 11 0 1 0 7 19.6A12 12 0 0 1 20 5Z" fill="currentColor"/><path d="M24 7l.8 2.2L27 10l-2.2.8L24 13l-.8-2.2L21 10l2.2-.8Z" fill="currentColor"/></svg>`,
-    social: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g></svg>`,
+    social: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c4 5 7 8 5.6 13.2C20.8 19 18.6 20 16 20s-4.8-1-5.6-3.8C9 11 12 9 16 3Z" fill="currentColor"/><path d="M16 10c1.8 2.4 2.8 3.8 2 5.8-.4 1.1-1.2 1.6-2 1.6s-1.6-.5-2-1.6c-.8-2 .2-3.4 2-5.8Z" fill="#fff" opacity=".6"/><path d="M7 22h18l-2 4H9Zm3 5h12l-1 2H11Z" fill="currentColor"/></svg>`,
     dance: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" fill="currentColor"/><path d="M26 21c.4 2.6 1.4 3.6 4 4-2.6.4-3.6 1.4-4 4-.4-2.6-1.4-3.6-4-4 2.6-.4 3.6-1.4 4-4Z" fill="currentColor"/></svg>`
   };
 
@@ -337,7 +339,7 @@
                 <span class="inv-ev-when">
                   <span class="inv-ev-date">${esc(e.day)} · ${esc(e.date)}</span>
                   <span class="inv-ev-time">${splitTime(e.time)}</span>
-                  ${[].concat(e.schedule || []).map(s => `<span class="inv-ev-sched">${esc(s)}</span>`).join("")}
+                  ${(e.steps || []).filter(s => s.onCard !== false).map(s => `<span class="inv-ev-sched">${esc(s.name)} ${esc(/^\d/.test(s.time) ? "at " + s.time : s.time.charAt(0).toLowerCase() + s.time.slice(1))}</span>`).join("")}
                 </span>
                 <span class="inv-ev-go" aria-hidden="true">→</span>
               </a>

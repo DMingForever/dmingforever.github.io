@@ -44,15 +44,20 @@
       },
       {
         id: "social",
-        name: "D&M Social",
-        short: "D&M Social",
+        name: "D&M Shaadi",
+        short: "D&M Shaadi",
         kind: "Baraat, Pheras & Lunch",
-        vibe: "Day-trip rave",
+        vibe: "Dhol & phere",
         day: "Friday",
         date: "8 January 2027",
         dateShort: "8 Jan",
         time: "11:00 AM – 3:00 PM",
-        schedule: ["Baraat at 11:00 AM", "Pheras around 11:30 AM – 12 PM"],   // shown on the invitation card and the event ticket
+        // the day's order; onCard: false keeps a step off the invitation card (which already shows the end time)
+        steps: [
+          { id: "baraat", name: "Baraat", time: "11:00 AM", note: "The dhol starts, the baraat dances in" },
+          { id: "pheras", name: "Pheras", time: "Around 11:30 AM – 12 PM", note: "Around the sacred fire" },
+          { id: "lunch", name: "Lunch", time: "Till 3:00 PM", note: "A long, happy shaadi feast", onCard: false }
+        ],
         venue: "Essentia Luxury Hotel, Indore",
         dressCode: "Warm, vibrant tones",
         details: null
