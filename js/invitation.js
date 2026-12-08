@@ -337,6 +337,7 @@
                 <span class="inv-ev-when">
                   <span class="inv-ev-date">${esc(e.day)} · ${esc(e.date)}</span>
                   <span class="inv-ev-time">${splitTime(e.time)}</span>
+                  ${[].concat(e.schedule || []).map(s => `<span class="inv-ev-sched">${esc(s)}</span>`).join("")}
                 </span>
                 <span class="inv-ev-go" aria-hidden="true">→</span>
               </a>

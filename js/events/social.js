@@ -170,6 +170,7 @@
               <div><dt>Day</dt><dd><span class="so-val">${esc(e.day)}</span></dd></div>
               <div><dt>Date</dt><dd><span class="so-val">${esc(e.date)}</span></dd></div>
               <div><dt>Time</dt><dd>${timeHTML}</dd></div>
+              ${e.schedule ? `<div><dt>Schedule</dt><dd>${[].concat(e.schedule).map(s => `<span class="so-val" style="display:block">${esc(s)}</span>`).join("")}</dd></div>` : ""}
               <div><dt>Venue</dt><dd>${venueHTML}</dd></div>
               <div class="so-wide"><dt>Dress code</dt><dd>${dressHTML}</dd></div>
             </dl>

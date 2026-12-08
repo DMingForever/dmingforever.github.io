@@ -46,12 +46,13 @@
         id: "social",
         name: "D&M Social",
         short: "D&M Social",
-        kind: "Welcome Lunch",
+        kind: "Baraat, Pheras & Lunch",
         vibe: "Day-trip rave",
         day: "Friday",
         date: "8 January 2027",
         dateShort: "8 Jan",
-        time: "12:00 PM – 3:00 PM",
+        time: "11:00 AM – 3:00 PM",
+        schedule: ["Baraat at 11:00 AM", "Pheras around 11:30 AM – 12 PM"],   // shown on the invitation card and the event ticket
         venue: "Essentia Luxury Hotel, Indore",
         dressCode: "Warm, vibrant tones",
         details: null
@@ -253,7 +254,7 @@
   // ---------- events page shell + footer, from this guest's events ----------
   function buildShell() {
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const SW = { mehfil: "7 Jan · 8 PM", social: "8 Jan · 12 – 3 PM", dance: "8 Jan · 8 PM" };
+    const SW = { mehfil: "7 Jan · 8 PM", social: "8 Jan · 11 AM – 3 PM", dance: "8 Jan · 8 PM" };
     const evPage = $("#page-events");
     $(".events-eyebrow", evPage).textContent = data.copy.worldsEyebrow;
     $(".events-sub", evPage).textContent = data.copy.eventsSub;

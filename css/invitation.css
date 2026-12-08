@@ -506,3 +506,6 @@ body[data-guest="reception"] .inv-itin-list { grid-template-columns: minmax(0, 3
 .inv-names .inv-amp { margin: 6px 0 2px; }
 /* phones: the full line is too long to fit readably, so it splits into two lines, one per grandparent */
 @media (max-width: 600px) { .inv-names .inv-lineage { font-size: 14px; } .inv-lineage-part { display: block; } }
+
+/* extra schedule line on a celebration card (e.g. baraat and pheras times) */
+.inv-ev-sched { display: block; margin-top: 2px; text-wrap: balance; font-size: 12px; line-height: 1.35; color: var(--inv-gold-ink); font-style: italic; }
