@@ -72,7 +72,8 @@
         date: "8 January 2027",
         dateShort: "8 Jan",
         time: "8:00 PM onwards",
-        venue: null,           // reception venue not finalised yet: shows "To be announced"
+        venue: "Boho Farms & Retreat, Indore",
+        venueInfo: { name: "Boho Farms & Retreat", address: "Indore, Madhya Pradesh", mapUrl: "https://share.google/gqiUSvA23V17h15HN" },
         dressCode: "Soft jewel tones",
         details: null
       }
@@ -99,7 +100,7 @@
     data.events = data.events.filter(e => e.id === "dance");
     data.dates = "8 January 2027";
     data.startsAt = "2027-01-08T20:00:00+05:30";   // Sip, Dine & Dance, 8 PM India time
-    data.venue = null;      // Essentia hosts the dinner and lunch; the reception venue is still to be announced
+    data.venue = data.events[0].venueInfo;   // the reception is at Boho Farms (Essentia hosts the dinner and lunch)
   }
   // Wording that depends on how many celebrations this guest is invited to
   data.copy = guest === "reception" ? {
@@ -109,7 +110,7 @@
     worldsLede: "Our celebration has a world of its own. Peek inside, then step through.",
     scrollLabel: "Scroll to the celebration",
     eventsSub: "Step inside the celebration.",
-    venueLabel: "Venue",
+    venueLabel: "Venue · sangeet & reception",
     stay: "We’re staying at Essentia, and we’d love for you to stay with us too.",
     pack: "A shawl, pashmina or light jacket for the evening. Comfortable shoes for dancing!"
   } : {

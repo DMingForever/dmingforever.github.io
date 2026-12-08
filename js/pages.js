@@ -278,7 +278,13 @@
                          <p class="pg-venue-name">${esc(d.venue.name)}</p>
                          <p class="pg-venue-addr">${esc(d.venue.address)}</p>
                          <a class="btn btn-ghost pg-venue-map" href="${esc(d.venue.mapUrl)}" target="_blank" rel="noopener">Open in Maps<span aria-hidden="true">↗</span></a>
-                       </div>` : `<div class="pg-venue"><span class="pg-where-lbl">${esc(d.copy.venueLabel)}</span><p class="pg-venue-name">${tba()}</p></div>`}` })}
+                       </div>` : `<div class="pg-venue"><span class="pg-where-lbl">${esc(d.copy.venueLabel)}</span><p class="pg-venue-name">${tba()}</p></div>`}
+                       ${d.guest !== "reception" ? d.events.filter(e => e.venueInfo).map(e => `<div class="pg-venue">
+                         <span class="pg-where-lbl">Venue · ${esc(e.kind.toLowerCase())}</span>
+                         <p class="pg-venue-name">${esc(e.venueInfo.name)}</p>
+                         <p class="pg-venue-addr">${esc(e.venueInfo.address)}</p>
+                         <a class="btn btn-ghost pg-venue-map" href="${esc(e.venueInfo.mapUrl)}" target="_blank" rel="noopener">Open in Maps<span aria-hidden="true">↗</span></a>
+                       </div>`).join("") : ""}` })}
         <div class="wrap pg-travel">
           <section class="pg-glance" aria-labelledby="pg-glance-title">
             <h2 id="pg-glance-title" class="pg-section-title" data-reveal><span class="eyebrow">At a glance</span>${esc(d.dates)}</h2>

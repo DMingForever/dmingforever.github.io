@@ -282,7 +282,7 @@
   }
 
   function cardHtml(d) {
-    const venue = d.venue ? (INVITATION.venue || d.city) : null;   // no venue yet for the reception-only invite
+    const venue = d.guest === "reception" ? `${d.venue.name},\n${d.venue.address}` : (INVITATION.venue || d.city);
     return `
     <article class="inv-card" id="inv-card" aria-labelledby="inv-names">
       ${fest}
@@ -338,6 +338,7 @@
                 </span>
                 <span class="inv-ev-when">
                   <span class="inv-ev-date">${esc(e.day)} · ${esc(e.date)}</span>
+                  ${d.guest !== "reception" && e.venueInfo ? `<span class="inv-ev-sched">at ${esc(e.venueInfo.name)}</span>` : ""}
                   <span class="inv-ev-time">${splitTime(e.time)}</span>
                   ${(e.steps || []).filter(s => s.onCard !== false).map(s => `<span class="inv-ev-sched">${esc(s.name)} ${esc(/^\d/.test(s.time) ? "at " + s.time : s.time.charAt(0).toLowerCase() + s.time.slice(1))}</span>`).join("")}
                 </span>
